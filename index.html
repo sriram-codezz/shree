@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree° — Sriram Kumar | Aspiring Software Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Sriram Kumar (Shree) — First-year B.E. student building C and front-end web software, deploying quantized local LLMs on GPU hardware, managing multi-OS Linux setups, and creating photography & graphic design."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle editorial background ambiance -->
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Shree — Sriram Kumar home">
+        <span class="brand-word">Shree</span><span class="brand-dot">°</span>
+      </a>
+
+      <nav class="pill-nav" aria-label="Primary navigation">
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#education" class="nav-link" data-section="education">Education</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn-dark-pill header-cta">
+          <span>Get in touch</span>
+          <svg class="icon-arrow-ne" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <button class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#education" class="mobile-link">Education</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <a href="assets/Sriram_Kumar_Resume.pdf" target="_blank" rel="noopener" class="mobile-link mobile-link-accent">Download Resume ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION (Mindly Editorial Style) -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-container">
+        <!-- Rotating Circular Stamp (Top Right) -->
+        <a href="#contact" class="circular-stamp" aria-label="Open to internships — Salem, Tamil Nadu">
+          <svg class="stamp-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <path id="stampCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+            </defs>
+            <text class="stamp-text">
+              <textPath href="#stampCircle" startOffset="0%">
+                OPEN TO INTERNSHIPS • SALEM, TN •
+              </textPath>
+            </text>
+          </svg>
+          <span class="stamp-star" aria-hidden="true">✦</span>
+        </a>
+
+        <!-- Center Editorial Headline -->
+        <div class="hero-copy">
+          <p class="hero-kicker">Sriram Kumar · Aspiring Software Developer</p>
+          <h1 class="hero-title">
+            Building real software<br />
+            <em>from systems to screen.</em>
+          </h1>
+          <p class="hero-subtitle">
+            First-year B.E. student grounded in C and front-end web development — running quantized local LLMs on GPU hardware, managing multi-boot Linux workstations, and crafting photography &amp; design.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn-dark-pill btn-hero-primary">
+              <span>Explore projects</span>
+              <svg class="icon-arrow-r" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="assets/Sriram_Kumar_Resume.pdf" target="_blank" rel="noopener" class="btn-light-pill btn-hero-secondary">
+              <span class="pill-play-badge" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path d="M6 2.25V7.75M6 7.75L3.75 5.5M6 7.75L8.25 5.5M2.5 9.75H9.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span>View resume</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait & Orbiting Glassmorphic Stage -->
+        <div class="hero-stage">
+          <!-- Delicate Curved Hairline Connectors -->
+          <svg class="stage-arcs" viewBox="0 0 1120 440" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path class="arc-line" d="M 145 125 C 155 245, 265 295, 390 285" />
+            <path class="arc-line" d="M 975 145 C 965 265, 855 315, 730 295" />
+          </svg>
+
+          <!-- Outer Left Floating Square Card -->
+          <a href="#projects" class="outer-float-card outer-float-left" data-parallax="18">
+            <div class="float-icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M6 7L3.5 10L6 13M14 7L16.5 10L14 13M11.5 5.5L8.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Code into real systems.</h3>
+            <p>C programming, HTML5/CSS3 &amp; multi-boot Linux.</p>
+          </a>
+
+          <!-- Outer Right Floating Square Card -->
+          <a
+            href="https://drive.google.com/drive/folders/1f76damDniBpVZ0_JMSHFYYdFNjEIVTsL?usp=sharing"
+            target="_blank"
+            rel="noopener"
+            class="outer-float-card outer-float-right"
+            data-parallax="22"
+          >
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="mini-pill-chip chip-amber">PS</span>
+              <span class="mini-pill-chip chip-dark">LR</span>
+              <span class="mini-pill-chip chip-sage">CV</span>
+              <span class="mini-pill-chip chip-plus">↗</span>
+            </div>
+            <h3>Photography &amp; visual craft.</h3>
+            <p>Portraits, posters, Lightroom &amp; CapCut edits.</p>
+          </a>
+
+          <!-- Central Orbit & Portrait -->
+          <div class="portrait-orbit">
+            <!-- Left Back Media Card -->
+            <div class="orbit-card orbit-media-left" aria-hidden="true">
+              <div class="media-card-art">
+                <div class="art-grid"></div>
+                <span class="media-tag">VS Code · Git</span>
+              </div>
+            </div>
+
+            <!-- Left Upper Glass Card: Local LLMs -->
+            <div class="orbit-card orbit-glass orbit-llm">
+              <span class="glass-badge badge-lime" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none">
+                  <path d="M8 2.5V5M8 11V13.5M2.5 8H5M11 8H13.5M4.1 4.1L5.9 5.9M10.1 10.1L11.9 11.9M11.9 4.1L10.1 5.9M5.9 10.1L4.1 11.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+              </span>
+              <div class="glass-text">
+                <strong>Local LLMs</strong>
+                <span>Llama · Qwen · Quantized</span>
+              </div>
+            </div>
+
+            <!-- Left Front Glass Card: C & Web -->
+            <div class="orbit-card orbit-glass orbit-web">
+              <span class="glass-badge badge-lavender" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none">
+                  <rect x="2.5" y="3.5" width="11" height="9" rx="2" stroke="currentColor" stroke-width="1.35" />
+                  <path d="M2.5 6.5H13.5" stroke="currentColor" stroke-width="1.35" />
+                </svg>
+              </span>
+              <div class="glass-text">
+                <strong>C &amp; Web</strong>
+                <span>HTML5, CSS3 &amp; core logic.</span>
+              </div>
+            </div>
+
+            <!-- Central Illustrated Portrait -->
+            <div class="portrait-wrap">
+              <div class="portrait-glow" aria-hidden="true"></div>
+              <img
+                src="assets/portrait.png"
+                alt="Illustrated portrait of Sriram Kumar (Shree)"
+                class="portrait-img"
+                width="668"
+                height="732"
+              />
+            </div>
+
+            <!-- Right Upper Glass Card: Multi-OS -->
+            <div class="orbit-card orbit-glass orbit-os">
+              <span class="glass-badge badge-amber" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none">
+                  <path d="M3 4.5H13V11.5H3V4.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+                  <path d="M6 13.5H10" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                </svg>
+              </span>
+              <div class="glass-text">
+                <strong>Multi-OS</strong>
+                <span>Linux, WineHQ &amp; Waydroid.</span>
+              </div>
+            </div>
+
+            <!-- Right Lower Dark Card: Achievement -->
+            <a
+              href="https://www.codegalatta.com/leaderboard"
+              target="_blank"
+              rel="noopener"
+              class="orbit-card orbit-dark orbit-rank"
+            >
+              <div class="dark-card-head">
+                <span class="dark-dot" aria-hidden="true"></span>
+                <span>Code Galatta</span>
+              </div>
+              <strong>Rank #1</strong>
+              <span>1st in coding competition</span>
+            </a>
+
+            <!-- Right Back Subtle Card -->
+            <div class="orbit-card orbit-media-right" aria-hidden="true">
+              <div class="media-card-dark-orb"></div>
+            </div>
+          </div>
+
+          <!-- Bottom-Left Editorial Proof -->
+          <div class="hero-corner hero-corner-left">
+            <span class="corner-rule" aria-hidden="true"></span>
+            <p class="corner-label">First-year B.E. student<br />at V.S.B. Engineering College.</p>
+            <div class="corner-chips">
+              <span class="corner-chip">C</span>
+              <span class="corner-chip">Web</span>
+              <span class="corner-chip">LLM</span>
+              <span class="corner-chip">Linux</span>
+              <span class="corner-chip corner-chip-plus">+</span>
+            </div>
+          </div>
+
+          <!-- Bottom-Right Editorial Motto -->
+          <div class="hero-corner hero-corner-right">
+            <span class="corner-star" aria-hidden="true">✦</span>
+            <span class="corner-rule" aria-hidden="true"></span>
+            <p class="corner-label">Salem, Tamil Nadu.<br />Ready to build.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div class="about-heading-col">
+            <span class="eyebrow">01 · Profile</span>
+            <h2 class="section-title">
+              Curious engineer,<br />
+              <em>visual storyteller.</em>
+            </h2>
+          </div>
+
+          <div class="about-body-col">
+            <p class="lead-copy">
+              I'm <strong>Sriram Kumar</strong> (known as <strong>Shree</strong>), a first-year B.E. student at V.S.B. Engineering College with a solid foundation in <strong>C programming</strong> and <strong>front-end web development</strong>.
+            </p>
+            <p class="body-copy">
+              Beyond coursework, I enjoy getting my hands dirty close to hardware and systems — running quantized open-weight LLMs locally within tight GPU memory limits, working across a wide range of Linux and Windows environments, and translating creative ideas into photography, graphic design, and video. Currently seeking internships where I can contribute and build real software.
+            </p>
+
+            <div class="metrics-row">
+              <div class="metric-pill">
+                <span class="metric-val">Rank #1</span>
+                <span class="metric-key">Code Galatta Winner</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-val">Multi-OS</span>
+                <span class="metric-key">Windows &amp; Linux Setups</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-val">Llama · Qwen</span>
+                <span class="metric-key">Quantized Local LLMs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">02 · Selected Work</span>
+            <h2 class="section-title">
+              Things I've built<br />
+              <em>&amp; configured.</em>
+            </h2>
+          </div>
+
+          <!-- Mindly-style Segmented Filter Pill -->
+          <div class="filter-pills" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">Local AI</button>
+            <button type="button" class="filter-pill" data-filter="web" role="tab" aria-selected="false">Web</button>
+            <button type="button" class="filter-pill" data-filter="systems" role="tab" aria-selected="false">Systems</button>
+            <button type="button" class="filter-pill" data-filter="design" role="tab" aria-selected="false">Design</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card reveal" data-category="ai">
+            <div class="project-top">
+              <span class="project-badge badge-lime">Local AI · GPU</span>
+              <span class="project-index">01</span>
+            </div>
+            <h3 class="project-title">Local LLM Deployment &amp; Prototyping</h3>
+            <p class="project-meta">Llama · Qwen</p>
+            <ul class="project-points">
+              <li>Deployed quantized open-weight large language models, working within tight GPU memory limits.</li>
+              <li>Tested local inference workflows and explored integrating models into application prototypes.</li>
+            </ul>
+            <div class="project-tags">
+              <span>Llama</span>
+              <span>Qwen</span>
+              <span>Quantized LLMs</span>
+              <span>Local Inference</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal" data-category="web">
+            <div class="project-top">
+              <span class="project-badge badge-lavender">Front-End Web</span>
+              <span class="project-index">02</span>
+            </div>
+            <h3 class="project-title">Responsive Static Websites</h3>
+            <p class="project-meta">HTML5 · CSS3</p>
+            <ul class="project-points">
+              <li>Designed and built responsive web pages that adapt cleanly across desktop, tablet, and mobile screen sizes.</li>
+              <li>Deployed a live version of the site online with clean semantic markup and modern layout rules.</li>
+            </ul>
+            <div class="project-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>Responsive Layout</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal" data-category="systems">
+            <div class="project-top">
+              <span class="project-badge badge-amber">Workstation · OS</span>
+              <span class="project-index">03</span>
+            </div>
+            <h3 class="project-title">Multi-OS Workstation Setup</h3>
+            <p class="project-meta">Windows · Ubuntu · Linux Mint · Fedora KDE · Linux</p>
+            <ul class="project-points">
+              <li>Hands-on with a wide range of Linux distributions; tuned display colour with <code>xrandr</code> and <code>DisplayCAL</code>.</li>
+              <li>Set up <code>WineHQ</code> and <code>Waydroid</code> to run Windows and Android applications seamlessly on Linux.</li>
+            </ul>
+            <div class="project-tags">
+              <span>Multi-Boot</span>
+              <span>xrandr &amp; DisplayCAL</span>
+              <span>WineHQ</span>
+              <span>Waydroid</span>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card reveal" data-category="design">
+            <div class="project-top">
+              <span class="project-badge badge-stone">Visual Design</span>
+              <span class="project-index">04</span>
+            </div>
+            <h3 class="project-title">Digital Graphic Design</h3>
+            <p class="project-meta">Adobe Photoshop · Canva</p>
+            <ul class="project-points">
+              <li>Created event posters, double-exposure portraits, line art, and custom typography compositions.</li>
+              <li>Combined photo manipulation and editorial hierarchy for print and digital social formats.</li>
+            </ul>
+            <div class="project-tags">
+              <span>Photoshop</span>
+              <span>Canva</span>
+              <span>Typography</span>
+              <span>Double Exposure</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & TOOLKIT SECTION -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">03 · Capabilities</span>
+            <h2 class="section-title">
+              Skills &amp; everyday<br />
+              <em>creative toolkit.</em>
+            </h2>
+          </div>
+          <p class="section-aside">
+            Bridging low-level fundamentals, local AI experimentation, Linux environments, and visual production.
+          </p>
+        </div>
+
+        <div class="skills-bento">
+          <!-- Card 1: Engineering & AI -->
+          <div class="bento-card reveal">
+            <div class="bento-icon badge-lime" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M7 6.5L3.5 10L7 13.5M13 6.5L16.5 10L13 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Development &amp; Local AI</h3>
+            <p class="bento-desc">Core programming, responsive web interfaces, and hands-on open-weight model deployment.</p>
+            <ul class="skill-chip-list">
+              <li>C Programming</li>
+              <li>HTML5 &amp; CSS3</li>
+              <li>Local LLM deployment</li>
+              <li>Visual Studio Code</li>
+            </ul>
+          </div>
+
+          <!-- Card 2: Operating Systems -->
+          <div class="bento-card reveal">
+            <div class="bento-icon badge-amber" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="4" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6" />
+                <path d="M7 17H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Systems &amp; Environments</h3>
+            <p class="bento-desc">Cross-platform power user hands-on with a wide range of Linux distributions, display calibration, and compatibility layers.</p>
+            <ul class="skill-chip-list">
+              <li>Windows &amp; Linux (multi-boot)</li>
+              <li>Ubuntu, Mint &amp; Fedora KDE</li>
+              <li>xrandr &amp; DisplayCAL</li>
+              <li>WineHQ &amp; Waydroid</li>
+            </ul>
+          </div>
+
+          <!-- Card 3: Photography & Media -->
+          <div class="bento-card bento-card-dark reveal">
+            <div class="bento-icon badge-lavender" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M4 6.5H6.5L8 4.5H12L13.5 6.5H16C16.8 6.5 17.5 7.2 17.5 8V15C17.5 15.8 16.8 16.5 16 16.5H4C3.2 16.5 2.5 15.8 2.5 15V8C2.5 7.2 3.2 6.5 4 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                <circle cx="10" cy="11.2" r="2.6" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </div>
+            <h3>Photography &amp; Visual Media</h3>
+            <p class="bento-desc">Capturing moments and crafting crisp posters, retouched shots, and short-form video edits.</p>
+            <ul class="skill-chip-list">
+              <li>Photography</li>
+              <li>Photoshop &amp; Lightroom</li>
+              <li>Canva &amp; CapCut</li>
+            </ul>
+            <a
+              href="https://drive.google.com/drive/folders/1f76damDniBpVZ0_JMSHFYYdFNjEIVTsL?usp=sharing"
+              target="_blank"
+              rel="noopener"
+              class="bento-link"
+            >
+              <span>Browse Photography Drive</span>
+              <svg class="icon-arrow-ne" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & ACHIEVEMENTS SECTION -->
+    <section class="section edu-section" id="education">
+      <div class="container">
+        <div class="edu-layout">
+          <!-- Education Column -->
+          <div class="edu-col reveal">
+            <span class="eyebrow">04 · Education</span>
+            <h2 class="section-title">Academic<br /><em>foundation.</em></h2>
+
+            <div class="timeline-list">
+              <div class="timeline-item">
+                <div class="timeline-meta">
+                  <span class="timeline-year">2026 – 2030 (Expected)</span>
+                  <span class="timeline-loc">Karur</span>
+                </div>
+                <h3>V.S.B. Engineering College</h3>
+                <p class="timeline-role">B.E. / B.Tech (First Year)</p>
+                <p class="timeline-detail">Focus areas: C, HTML &amp; CSS, Engineering Mathematics.</p>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-meta">
+                  <span class="timeline-year">2026</span>
+                  <span class="timeline-loc">Tamil Nadu State Board</span>
+                </div>
+                <h3>GHSS Veeranam</h3>
+                <p class="timeline-role">Higher Secondary (Class XII)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievements & Volunteering Column -->
+          <div class="edu-col reveal">
+            <span class="eyebrow">05 · Recognition</span>
+            <h2 class="section-title">Achievements<br /><em>&amp; community.</em></h2>
+
+            <div class="achievement-cards">
+              <a
+                href="https://www.codegalatta.com/leaderboard"
+                target="_blank"
+                rel="noopener"
+                class="achievement-card achievement-highlight"
+              >
+                <div class="ach-head">
+                  <span class="ach-pill">Coding Competition</span>
+                  <span class="ach-arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3>Code Galatta · Rank #1</h3>
+                <p>Secured 1st rank in the coding competition leaderboard.</p>
+              </a>
+
+              <div class="achievement-card">
+                <div class="ach-head">
+                  <span class="ach-pill">Volunteering · 2026</span>
+                </div>
+                <h3>Community Volunteer</h3>
+                <p>Salem Youth Team Social Welfare Trust — contributing time and creative support to local community initiatives.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT CTA & FOOTER -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="eyebrow">06 · Internships &amp; Collaborations</span>
+          <h2 class="contact-title">
+            Let's build something<br />
+            <em>real together.</em>
+          </h2>
+          <p class="contact-subtitle">
+            Available for software development internships, front-end builds, and creative technical projects. Based in Salem, Tamil Nadu.
+          </p>
+
+          <div class="contact-actions">
+            <a href="mailto:shree.prof.oz@gmail.com" class="btn-dark-pill btn-contact-main">
+              <span>shree.prof.oz@gmail.com</span>
+              <svg class="icon-arrow-ne" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button type="button" class="btn-light-pill" id="copy-email-btn" data-email="shree.prof.oz@gmail.com">
+              <span>Copy email</span>
+            </button>
+          </div>
+
+          <div class="contact-links-grid">
+            <a href="tel:+918122568077" class="contact-link-tile">
+              <span class="tile-label">Phone</span>
+              <span class="tile-value">+91 8122568077</span>
+            </a>
+            <div class="contact-link-tile">
+              <span class="tile-label">Location</span>
+              <span class="tile-value">Salem, Tamil Nadu</span>
+            </div>
+            <a href="https://www.linkedin.com/in/sriram-kumar-1178a7454" target="_blank" rel="noopener" class="contact-link-tile">
+              <span class="tile-label">LinkedIn</span>
+              <span class="tile-value">Sriram Kumar ↗</span>
+            </a>
+            <a href="https://drive.google.com/drive/folders/1f76damDniBpVZ0_JMSHFYYdFNjEIVTsL?usp=sharing" target="_blank" rel="noopener" class="contact-link-tile">
+              <span class="tile-label">Photography</span>
+              <span class="tile-value">Google Drive ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-word">Shree</span><span class="brand-dot">°</span>
+        <span class="footer-sep">·</span>
+        <span>Sriram Kumar</span>
+      </div>
+      <div class="footer-links">
+        <a href="assets/Sriram_Kumar_Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+        <a href="https://www.linkedin.com/in/sriram-kumar-1178a7454" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.codegalatta.com/leaderboard" target="_blank" rel="noopener">Code Galatta</a>
+        <span>© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast feedback for copy actions -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    Email copied to clipboard
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
