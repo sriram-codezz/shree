@@ -6,7 +6,7 @@ Personal portfolio website for **Sriram Kumar (Shree)** — a first-year B.E. st
 
 - **Editorial Hero Stage**: High-contrast serif display typography (`Instrument Serif`) paired with `Plus Jakarta Sans` and `JetBrains Mono`, rotating circular stamp, curved hairline connectors, and orbiting frosted-glass cards around a transparent cutout portrait.
 - **Interactive Navigation**: Sticky frosted pill navbar with IntersectionObserver scrollspy and a responsive mobile navigation drawer.
-- **Project Filtering**: Filter cards across **All**, **Local AI**, **Web**, **Systems**, and **Design**.
+- **Project Filtering**: Filter cards across **All**, **AI**, **Web**, **Systems**, and **Design**.
 - **Resume & Direct Links**: Bundled resume PDF viewer/download, one-click email copy with toast feedback, LinkedIn, Code Galatta leaderboard, and Photography Google Drive links.
 - **Zero-Build Static Stack**: Built purely with semantic HTML5, modern CSS3, and vanilla JavaScript.
 
@@ -14,7 +14,7 @@ Personal portfolio website for **Sriram Kumar (Shree)** — a first-year B.E. st
 
 1. **Hero** — Introduction, resume & project CTAs, and orbiting skill highlights.
 2. **About** — Profile summary and key highlights (`Rank #1`, `Multi-OS`, `Llama · Qwen`).
-3. **Projects** — *Local LLM Deployment & Prototyping*, *Responsive Static Websites*, *Multi-OS Workstation Setup*, and *Digital Graphic Design*.
+3. **Projects** — *Velora — AI-Powered Online Compiler*, *Local LLM Deployment & Prototyping*, *Responsive Static Websites*, *Multi-OS Workstation Setup*, and *Digital Graphic Design*.
 4. **Skills** — Organized into *Development & Local AI*, *Systems & Environments*, and *Photography & Visual Media*.
 5. **Education & Recognition** — V.S.B. Engineering College (`2026 – 2030 Expected`), GHSS Veeranam (`2026`), Code Galatta Rank #1, and Salem Youth Team Social Welfare Trust volunteering.
 6. **Contact** — Copyable email, phone, location, LinkedIn, and Photography Drive links.

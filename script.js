@@ -70,7 +70,8 @@
       });
 
       projectCards.forEach((card) => {
-        const match = filter === 'all' || card.dataset.category === filter;
+        const categories = (card.dataset.category || '').trim().split(/\s+/);
+        const match = filter === 'all' || categories.includes(filter);
         card.classList.toggle('is-hidden', !match);
         if (match) {
           card.classList.add('is-visible');

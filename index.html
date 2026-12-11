@@ -306,7 +306,7 @@
           <!-- Mindly-style Segmented Filter Pill -->
           <div class="filter-pills" role="tablist" aria-label="Filter projects by category">
             <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">Local AI</button>
+            <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">AI</button>
             <button type="button" class="filter-pill" data-filter="web" role="tab" aria-selected="false">Web</button>
             <button type="button" class="filter-pill" data-filter="systems" role="tab" aria-selected="false">Systems</button>
             <button type="button" class="filter-pill" data-filter="design" role="tab" aria-selected="false">Design</button>
@@ -314,11 +314,53 @@
         </div>
 
         <div class="projects-grid">
-          <!-- Project 1 -->
+          <!-- Project 1 (Featured): Velora -->
+          <article class="project-card project-card-featured reveal" data-category="web ai">
+            <div class="project-top">
+              <div class="project-badges">
+                <span class="project-badge badge-amber">Featured · AI Compiler</span>
+                <a
+                  href="https://github.com/sriram-codezz/velora"
+                  target="_blank"
+                  rel="noopener"
+                  class="project-repo-link"
+                >
+                  <span>GitHub</span>
+                  <svg class="icon-arrow-ne" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+              <span class="project-index">01</span>
+            </div>
+
+            <div class="project-featured-body">
+              <div class="project-featured-intro">
+                <h3 class="project-title">Velora — AI-Powered Online Compiler</h3>
+                <p class="project-meta">Next.js 15 · TypeScript · CodeMirror 6 · React Flow · xterm.js</p>
+              </div>
+              <ul class="project-points">
+                <li>Built a sandboxed online compiler supporting 20 languages via a swappable <code>ExecutionProvider</code> (<code>Piston</code>, <code>Judge0</code>, and an isolated in-browser JS Web Worker runner) with automatic failover.</li>
+                <li>Integrated AI error spotting with CodeMirror squiggles &amp; diff review, plus a Zod-validated React Flow + Dagre flowchart visualizer with step-by-step playback and SVG/PNG/Mermaid export.</li>
+                <li>Added an interactive <code>xterm.js</code> PTY terminal, 10 animated/static themes, <code>Ctrl/Cmd+K</code> Command Palette, Vim mode, share links, PWA support, and Vitest + Playwright E2E tests.</li>
+              </ul>
+            </div>
+
+            <div class="project-tags">
+              <span>Next.js 15</span>
+              <span>TypeScript</span>
+              <span>CodeMirror 6</span>
+              <span>React Flow</span>
+              <span>xterm.js</span>
+              <span>Piston / Judge0</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
           <article class="project-card reveal" data-category="ai">
             <div class="project-top">
               <span class="project-badge badge-lime">Local AI · GPU</span>
-              <span class="project-index">01</span>
+              <span class="project-index">02</span>
             </div>
             <h3 class="project-title">Local LLM Deployment &amp; Prototyping</h3>
             <p class="project-meta">Llama · Qwen</p>
@@ -334,11 +376,11 @@
             </div>
           </article>
 
-          <!-- Project 2 -->
+          <!-- Project 3 -->
           <article class="project-card reveal" data-category="web">
             <div class="project-top">
               <span class="project-badge badge-lavender">Front-End Web</span>
-              <span class="project-index">02</span>
+              <span class="project-index">03</span>
             </div>
             <h3 class="project-title">Responsive Static Websites</h3>
             <p class="project-meta">HTML5 · CSS3</p>
@@ -353,11 +395,11 @@
             </div>
           </article>
 
-          <!-- Project 3 -->
+          <!-- Project 4 -->
           <article class="project-card reveal" data-category="systems">
             <div class="project-top">
               <span class="project-badge badge-amber">Workstation · OS</span>
-              <span class="project-index">03</span>
+              <span class="project-index">04</span>
             </div>
             <h3 class="project-title">Multi-OS Workstation Setup</h3>
             <p class="project-meta">Windows · Ubuntu · Linux Mint · Fedora KDE · Linux</p>
@@ -373,11 +415,11 @@
             </div>
           </article>
 
-          <!-- Project 4 -->
+          <!-- Project 5 -->
           <article class="project-card reveal" data-category="design">
             <div class="project-top">
               <span class="project-badge badge-stone">Visual Design</span>
-              <span class="project-index">04</span>
+              <span class="project-index">05</span>
             </div>
             <h3 class="project-title">Digital Graphic Design</h3>
             <p class="project-meta">Adobe Photoshop · Canva</p>
@@ -425,6 +467,7 @@
             <ul class="skill-chip-list">
               <li>C Programming</li>
               <li>HTML5 &amp; CSS3</li>
+              <li>Next.js &amp; TypeScript</li>
               <li>Local LLM deployment</li>
               <li>Visual Studio Code</li>
             </ul>
