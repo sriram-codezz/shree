@@ -1,34 +1,35 @@
 # Shree° — Sriram Kumar Portfolio
 
-Personal portfolio website for **Sriram Kumar (Shree)** — a first-year B.E. student building C and responsive front-end web software, deploying quantized local LLMs (`Llama`, `Qwen`), managing multi-OS Linux setups, and creating photography & graphic design.
-
-## Features
-
-- **Editorial Hero Stage**: High-contrast serif display typography (`Instrument Serif`) paired with `Plus Jakarta Sans` and `JetBrains Mono`, rotating circular stamp, curved hairline connectors, and orbiting frosted-glass cards around a transparent cutout portrait.
-- **Interactive Navigation**: Sticky frosted pill navbar with IntersectionObserver scrollspy and a responsive mobile navigation drawer.
-- **Project Filtering**: Filter cards across **All**, **AI**, **Web**, **Systems**, and **Design**.
-- **Resume & Direct Links**: Bundled resume PDF viewer/download, one-click email copy with toast feedback, LinkedIn, Code Galatta leaderboard, and Photography Google Drive links.
-- **Zero-Build Static Stack**: Built purely with semantic HTML5, modern CSS3, and vanilla JavaScript.
+Personal portfolio website for **Sriram Kumar (Shree)** — a first-year B.Tech Artificial Intelligence & Data Science student at V.S.B. Engineering College building software from systems to screen, creator of **Velora** (a 27-language cloud IDE), and running open-weight LLMs locally with Ollama.
 
 ## Sections
 
-1. **Hero** — Introduction, resume & project CTAs, and orbiting skill highlights.
-2. **About** — Profile summary and key highlights (`Rank #1`, `Multi-OS`, `Llama · Qwen`).
-3. **Projects** — *Velora — AI-Powered Online Compiler*, *Local LLM Deployment & Prototyping*, *Responsive Static Websites*, *Multi-OS Workstation Setup*, and *Digital Graphic Design*.
-4. **Skills** — Organized into *Development & Local AI*, *Systems & Environments*, and *Photography & Visual Media*.
-5. **Education & Recognition** — V.S.B. Engineering College (`2026 – 2030 Expected`), GHSS Veeranam (`2026`), Code Galatta Rank #1, and Salem Youth Team Social Welfare Trust volunteering.
-6. **Contact** — Copyable email, phone, location, LinkedIn, and Photography Drive links.
+1. **Hero** — Introduction, direct links to **Velora** (`velora-ide.vercel.app`), **GitHub** (`github.com/sriram-codezz`), and **Résumé**, plus orbiting highlight cards.
+2. **About** — Background across C, front-end web, operating systems, local AI, and current focus.
+3. **Projects** — Filterable showcase across **All**, **AI**, **Web**, **In Progress**, and **Creative**:
+   - *Velora — Cloud IDE for students* (27 languages, Vercel Sandbox, Gemini 2.5 Flash AI assistant + offline fallback, live HTML/CSS/JS preview, 10 themes)
+   - *Local AI with Ollama* (`Llama`, `Qwen` quantized models)
+   - *Voice Assistant (in progress)*
+   - *This portfolio*
+   - *Photography & Design*
+4. **Skills** — Organized into *Code*, *AI*, *Systems*, *Creative*, and *Learning*.
+5. **Education & Recognition** — V.S.B. Engineering College (`B.Tech AI & DS`, `2026–2030 expected`), GHSS Veeranam (`Class XII`, `2026`), and `#1` on the Code Galatta overall leaderboard.
+6. **Community** — Volunteering with Salem Youth Team Social Welfare Trust (`2026`).
+7. **Contact** — Copyable email (`shree.prof.oz@gmail.com`), GitHub, and LinkedIn.
 
 ## Project Structure
 
 ```text
 .
 ├── index.html                    # Main portfolio page
+├── 404.html                      # Custom 404 page
 ├── styles.css                    # Editorial styling, glassmorphism, and responsive layout
 ├── script.js                     # Scrollspy, project filters, parallax, and copy toast
 ├── firebase.json                 # Firebase Hosting static configuration
 ├── README.md                     # Project documentation
 └── assets/
+    ├── favicon.svg               # SVG favicon
+    ├── og-preview.png            # 1200x630 Open Graph / link preview image
     ├── portrait.png              # Transparent portrait cutout
     └── Sriram_Kumar_Resume.pdf   # Resume PDF
 ```
@@ -43,27 +44,9 @@ python3 -m http.server 4173
 
 Then visit `http://127.0.0.1:4173/`.
 
-## Deploy to Firebase Hosting
-
-`firebase.json` is already configured with `"public": "."`, `"cleanUrls": true`, and `"trailingSlash": false`.
-
-1. Ensure Node.js `>= 20` (or the standalone `firebase` CLI) is installed.
-2. Authenticate and select your Firebase project:
-
-   ```bash
-   npx -y firebase-tools@latest login
-   npx -y firebase-tools@latest use <YOUR_PROJECT_ID>
-   ```
-
-3. Deploy:
-
-   ```bash
-   npx -y firebase-tools@latest deploy --only hosting
-   ```
-
 ## Contact
 
 - **Email**: [shree.prof.oz@gmail.com](mailto:shree.prof.oz@gmail.com)
+- **GitHub**: [sriram-codezz](https://github.com/sriram-codezz)
 - **LinkedIn**: [Sriram Kumar](https://www.linkedin.com/in/sriram-kumar-1178a7454)
-- **Photography**: [Google Drive Portfolio](https://drive.google.com/drive/folders/1f76damDniBpVZ0_JMSHFYYdFNjEIVTsL?usp=sharing)
-- **Location**: Salem, Tamil Nadu
+- **Velora**: [velora-ide.vercel.app](https://velora-ide.vercel.app/)
