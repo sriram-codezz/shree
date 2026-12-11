@@ -91,10 +91,10 @@ html {
 }
 
 .startup-logo {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  box-shadow: 0 16px 36px -10px rgba(20, 20, 19, 0.22);
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(20, 20, 19, 0.16));
 }
 
 .startup-title {
@@ -195,11 +195,20 @@ img {
 a {
   color: inherit;
   text-decoration: none;
+  cursor: pointer;
+}
+
+a * {
+  cursor: pointer;
 }
 
 button {
   font: inherit;
   color: inherit;
+  cursor: pointer;
+}
+
+button * {
   cursor: pointer;
 }
 
@@ -276,11 +285,10 @@ code {
 }
 
 .brand-logo {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 4px 12px rgba(20, 20, 19, 0.12);
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(20, 20, 19, 0.14));
   transition: transform 0.35s var(--ease-out);
 }
 
@@ -736,8 +744,8 @@ code {
   filter: drop-shadow(0 20px 30px rgba(20, 20, 19, 0.12));
   -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-  animation: portraitBreathe 5.4s ease-in-out infinite;
-  transform-origin: 50% 90%;
+  animation: portraitBreathe 6.8s ease-in-out infinite;
+  transform-origin: 50% 92%;
   will-change: transform;
 }
 
@@ -756,8 +764,8 @@ code {
   height: 9.15%;
   pointer-events: none;
   transform-origin: 50% 45%;
-  animation: gentleSmile 6.2s ease-in-out infinite;
-  will-change: transform;
+  animation: gentleSmile 5.2s ease-in-out infinite;
+  will-change: transform, filter;
 }
 
 .portrait-hair {
@@ -768,7 +776,7 @@ code {
   height: 28.69%;
   pointer-events: none;
   transform-origin: 50% 88%;
-  animation: hairBreeze 5.8s ease-in-out infinite;
+  animation: hairBreeze 4.4s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -787,13 +795,13 @@ code {
 }
 
 .eye-lid-left {
-  transform-origin: 219px 244px;
-  animation: eyeBlink 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: 219px 245px;
+  animation: eyeBlink 6.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 .eye-lid-right {
-  transform-origin: 329px 243px;
-  animation: eyeBlink 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: 328px 244px;
+  animation: eyeBlink 6.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 @keyframes glowPulse {
@@ -802,28 +810,34 @@ code {
 }
 
 @keyframes portraitBreathe {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(0, -4px, 0) scale(1.007); }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.8deg) scale(1); }
+  25% { transform: translate3d(1.5px, -3.5px, 0) rotate(0.2deg) scale(1.007); }
+  50% { transform: translate3d(0, -6px, 0) rotate(1deg) scale(1.012); }
+  75% { transform: translate3d(-1.5px, -3px, 0) rotate(-0.1deg) scale(1.006); }
 }
 
 @keyframes hairBreeze {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.6deg); }
-  50% { transform: translate3d(1.6px, -0.8px, 0) rotate(0.9deg) scale(1.01); }
+  0%, 100% { transform: translate3d(-1.5px, 0, 0) rotate(-2.1deg) scale(1); }
+  50% { transform: translate3d(3.2px, -1.6px, 0) rotate(2.4deg) scale(1.022); }
 }
 
 @keyframes gentleSmile {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
-  50% { transform: translate3d(0, -0.8px, 0) scale(1.036, 1.02); }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); filter: brightness(1); }
+  50% { transform: translate3d(0, -1.8px, 0) scale(1.085, 1.05); filter: brightness(1.05); }
 }
 
 @keyframes eyeBlink {
-  0%, 82%, 88%, 92%, 100% {
+  0%, 83% {
     transform: scaleY(0);
     opacity: 0;
   }
-  85%, 90% {
+  87.5%, 89.5% {
     transform: scaleY(1);
     opacity: 1;
+  }
+  94%, 100% {
+    transform: scaleY(0);
+    opacity: 0;
   }
 }
 
@@ -1339,6 +1353,20 @@ code {
   color: #f8f7f4;
   border-color: rgba(255, 255, 255, 0.1);
   overflow: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='13' fill='%23141413' fill-opacity='0.82' stroke='%23ffffff' stroke-width='1.5'/%3E%3Cpath d='M8.5 10.5H11L12.2 9H15.8L17 10.5H19.5C20.2 10.5 20.8 11.1 20.8 11.8V17.5C20.8 18.2 20.2 18.8 19.5 18.8H8.5C7.8 18.8 7.2 18.2 7.2 17.5V11.8C7.2 11.1 7.8 10.5 8.5 10.5Z' fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='14.6' r='2.3' fill='none' stroke='%23e6a83a' stroke-width='1.4'/%3E%3C/svg%3E") 14 14, zoom-in;
+}
+
+.project-showcase-dark .showcase-stage,
+.project-showcase-dark .deck-card,
+.project-showcase-dark .deck-card * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='13' fill='%23141413' fill-opacity='0.82' stroke='%23ffffff' stroke-width='1.5'/%3E%3Cpath d='M8.5 10.5H11L12.2 9H15.8L17 10.5H19.5C20.2 10.5 20.8 11.1 20.8 11.8V17.5C20.8 18.2 20.2 18.8 19.5 18.8H8.5C7.8 18.8 7.2 18.2 7.2 17.5V11.8C7.2 11.1 7.8 10.5 8.5 10.5Z' fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='14.6' r='2.3' fill='none' stroke='%23e6a83a' stroke-width='1.4'/%3E%3C/svg%3E") 14 14, zoom-in;
+}
+
+.project-showcase-dark .deck-nav-btn,
+.project-showcase-dark .deck-nav-btn *,
+.project-showcase-dark .btn-white-pill,
+.project-showcase-dark .btn-white-pill * {
+  cursor: pointer;
 }
 
 .project-showcase-dark .project-index {
@@ -1432,7 +1460,11 @@ code {
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: #1d1c1a;
   box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
-  transition: transform 0.55s var(--ease-out), opacity 0.45s ease, border-color 0.25s ease, box-shadow 0.45s ease;
+  transition:
+    transform 0.65s var(--ease-out),
+    opacity 0.5s var(--ease-out),
+    border-color 0.3s ease,
+    box-shadow 0.45s var(--ease-out);
   will-change: transform, opacity;
 }
 
@@ -1442,6 +1474,8 @@ code {
   object-fit: cover;
   display: block;
   pointer-events: none;
+  transition: transform 0.6s var(--ease-out);
+  will-change: transform;
 }
 
 .deck-card::after {
@@ -1485,35 +1519,73 @@ code {
   z-index: 5;
   opacity: 1;
   border-color: rgba(255, 255, 255, 0.42);
-  cursor: zoom-in;
 }
 
 .deck-card[data-offset="0"]:hover {
-  transform: translate3d(0, -4px, 0) scale(1.02) rotate(0deg);
+  transform: translate3d(0, -10px, 0) scale(1.1) rotate(0deg);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 34px 70px -12px rgba(0, 0, 0, 0.85), 0 0 28px rgba(230, 168, 58, 0.22);
+}
+
+.deck-card[data-offset="0"]:hover img {
+  transform: scale(1.07);
 }
 
 .deck-card[data-offset="-1"] {
-  transform: translate3d(-86%, 10px, 0) scale(0.87) rotate(-6deg);
+  transform: translate3d(-86%, 10px, 0) scale(0.87) rotate(-6deg) rotateY(8deg);
   z-index: 3;
   opacity: 0.92;
+}
+
+.deck-card[data-offset="-1"]:hover {
+  transform: translate3d(-86%, -4px, 0) scale(0.95) rotate(-3deg) rotateY(3deg);
+  opacity: 1;
+  z-index: 4;
+  border-color: rgba(255, 255, 255, 0.48);
 }
 
 .deck-card[data-offset="1"] {
-  transform: translate3d(86%, 10px, 0) scale(0.87) rotate(6deg);
+  transform: translate3d(86%, 10px, 0) scale(0.87) rotate(6deg) rotateY(-8deg);
   z-index: 3;
   opacity: 0.92;
 }
 
+.deck-card[data-offset="1"]:hover {
+  transform: translate3d(86%, -4px, 0) scale(0.95) rotate(3deg) rotateY(-3deg);
+  opacity: 1;
+  z-index: 4;
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
 .deck-card[data-offset="-2"] {
-  transform: translate3d(-162%, 24px, 0) scale(0.74) rotate(-11deg);
+  transform: translate3d(-162%, 24px, 0) scale(0.74) rotate(-11deg) rotateY(14deg);
   z-index: 1;
-  opacity: 0.6;
+  opacity: 0.62;
+}
+
+.deck-card[data-offset="-2"]:hover {
+  transform: translate3d(-162%, 8px, 0) scale(0.83) rotate(-7deg) rotateY(8deg);
+  opacity: 0.95;
+  z-index: 2;
 }
 
 .deck-card[data-offset="2"] {
-  transform: translate3d(162%, 24px, 0) scale(0.74) rotate(11deg);
+  transform: translate3d(162%, 24px, 0) scale(0.74) rotate(11deg) rotateY(-14deg);
   z-index: 1;
-  opacity: 0.6;
+  opacity: 0.62;
+}
+
+.deck-card[data-offset="2"]:hover {
+  transform: translate3d(162%, 8px, 0) scale(0.83) rotate(7deg) rotateY(-8deg);
+  opacity: 0.95;
+  z-index: 2;
+}
+
+.deck-card[data-offset="-1"]:hover img,
+.deck-card[data-offset="1"]:hover img,
+.deck-card[data-offset="-2"]:hover img,
+.deck-card[data-offset="2"]:hover img {
+  transform: scale(1.05);
 }
 
 .deck-card[data-offset="hidden"] {
