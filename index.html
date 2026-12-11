@@ -430,33 +430,64 @@
           </article>
 
           <!-- Project 05: Visual work -->
-          <article class="project-card reveal" data-category="creative">
+          <article class="project-card project-card-featured reveal" data-category="creative">
             <div class="project-top">
-              <div class="project-badges">
-                <span class="project-badge badge-stone">Visual Work</span>
-                <a
-                  href="https://drive.google.com/drive/folders/1f76damDniBpVZ0_JMSHFYYdFNjEIVTsL?usp=sharing"
-                  target="_blank"
-                  rel="noopener"
-                  class="project-repo-link"
-                >
-                  <span>More on Drive</span>
-                  <svg class="icon-arrow-ne" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </a>
-              </div>
+              <span class="project-badge badge-stone">Visual Work</span>
               <span class="project-index">05</span>
             </div>
             <h3 class="project-title">Photography &amp; Design</h3>
             <p class="project-copy">
               Portraits, event posters, double-exposure edits and typography work.
             </p>
-            <div class="project-tags">
-              <span>Photoshop</span>
-              <span>Lightroom</span>
-              <span>Canva</span>
-              <span>CapCut</span>
+
+            <div class="photo-grid" aria-label="Selected photography and design shots">
+              <button type="button" class="photo-tile" data-full="assets/photos/shot-01.webp" data-caption="White jasmine framed against morning sky">
+                <img src="assets/photos/shot-01.webp" alt="White jasmine flower against blue sky" loading="lazy" />
+              </button>
+              <button type="button" class="photo-tile" data-full="assets/photos/shot-02.webp" data-caption="Wildflower macro with soft bokeh">
+                <img src="assets/photos/shot-02.webp" alt="Purple wildflower with natural bokeh" loading="lazy" />
+              </button>
+              <button type="button" class="photo-tile" data-full="assets/photos/shot-03.webp" data-caption="Golden-hour dog silhouette">
+                <img src="assets/photos/shot-03.webp" alt="Silhouette of a dog against golden sky" loading="lazy" />
+              </button>
+              <button type="button" class="photo-tile" data-full="assets/photos/shot-04.webp" data-caption="Leaves over deep crimson foliage">
+                <img src="assets/photos/shot-04.webp" alt="Green leaves over deep red garden foliage" loading="lazy" />
+              </button>
+              <button type="button" class="photo-tile" data-full="assets/photos/shot-05.webp" data-caption="Temple pavilion under clear afternoon sky">
+                <img src="assets/photos/shot-05.webp" alt="Traditional temple pavilion architecture" loading="lazy" />
+              </button>
+              <button type="button" class="photo-tile" data-full="assets/photos/shot-06.webp" data-caption="Lantern lamppost at sunset">
+                <img src="assets/photos/shot-06.webp" alt="Glowing lamppost against sunset clouds" loading="lazy" />
+              </button>
+              <button type="button" class="photo-tile" data-full="assets/photos/shot-07.webp" data-caption="Festive Ganesha portrait">
+                <img src="assets/photos/shot-07.webp" alt="Festive Ganesha idol under warm lights" loading="lazy" />
+              </button>
+              <button type="button" class="photo-tile" data-full="assets/photos/shot-08.webp" data-caption="Tabby cat resting on moss">
+                <img src="assets/photos/shot-08.webp" alt="Tabby cat portrait resting on moss" loading="lazy" />
+              </button>
+              <button type="button" class="photo-tile" data-full="assets/photos/shot-09.webp" data-caption="Composite light-in-hand edit">
+                <img src="assets/photos/shot-09.webp" alt="Double-exposure composite edit of hand holding glowing orb" loading="lazy" />
+              </button>
+            </div>
+
+            <div class="photo-actions-row">
+              <div class="project-tags">
+                <span>Photoshop</span>
+                <span>Lightroom</span>
+                <span>Canva</span>
+                <span>CapCut</span>
+              </div>
+              <a
+                href="https://drive.google.com/drive/folders/1f76damDniBpVZ0_JMSHFYYdFNjEIVTsL?usp=sharing"
+                target="_blank"
+                rel="noopener"
+                class="project-repo-link project-repo-link-primary"
+              >
+                <span>More on Drive</span>
+                <svg class="icon-arrow-ne" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
             </div>
           </article>
         </div>
@@ -703,6 +734,12 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>
     Email copied to clipboard
   </div>
+
+  <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Photo preview">
+    <button type="button" class="lightbox-close" aria-label="Close preview">✕</button>
+    <img src="" alt="" id="lightbox-img" />
+    <p id="lightbox-caption"></p>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

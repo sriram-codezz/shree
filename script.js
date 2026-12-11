@@ -152,4 +152,32 @@
       }
     });
   }
+
+  // Photography gallery lightbox
+  const lightbox = document.getElementById('photo-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.querySelector('.lightbox-close');
+
+  if (lightbox && lightboxImg && lightboxCaption) {
+    document.querySelectorAll('.photo-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const img = tile.querySelector('img');
+        lightboxImg.src = tile.dataset.full || (img ? img.src : '');
+        lightboxImg.alt = img ? img.alt : '';
+        lightboxCaption.textContent = tile.dataset.caption || '';
+        lightbox.showModal();
+      });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener('click', () => lightbox.close());
+    }
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.close();
+      }
+    });
+  }
 })();
