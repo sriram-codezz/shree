@@ -429,48 +429,88 @@
             </div>
           </article>
 
-          <!-- Project 05: Visual work -->
-          <article class="project-card project-card-featured reveal" data-category="creative">
+          <!-- Project 05: Visual work (Fanned Showcase) -->
+          <article class="project-card project-card-featured project-showcase-dark reveal" data-category="creative">
             <div class="project-top">
-              <span class="project-badge badge-stone">Visual Work</span>
+              <span class="project-badge badge-dark-pill">Visual Work · 11 Shots</span>
               <span class="project-index">05</span>
             </div>
-            <h3 class="project-title">Photography &amp; Design</h3>
-            <p class="project-copy">
-              Portraits, event posters, double-exposure edits and typography work.
-            </p>
 
-            <div class="photo-grid" aria-label="Selected photography and design shots">
-              <button type="button" class="photo-tile" data-full="assets/photos/shot-01.webp" data-caption="White jasmine framed against morning sky">
-                <img src="assets/photos/shot-01.webp" alt="White jasmine flower against blue sky" loading="lazy" />
-              </button>
-              <button type="button" class="photo-tile" data-full="assets/photos/shot-02.webp" data-caption="Wildflower macro with soft bokeh">
-                <img src="assets/photos/shot-02.webp" alt="Purple wildflower with natural bokeh" loading="lazy" />
-              </button>
-              <button type="button" class="photo-tile" data-full="assets/photos/shot-03.webp" data-caption="Golden-hour dog silhouette">
-                <img src="assets/photos/shot-03.webp" alt="Silhouette of a dog against golden sky" loading="lazy" />
-              </button>
-              <button type="button" class="photo-tile" data-full="assets/photos/shot-04.webp" data-caption="Leaves over deep crimson foliage">
-                <img src="assets/photos/shot-04.webp" alt="Green leaves over deep red garden foliage" loading="lazy" />
-              </button>
-              <button type="button" class="photo-tile" data-full="assets/photos/shot-05.webp" data-caption="Temple pavilion under clear afternoon sky">
-                <img src="assets/photos/shot-05.webp" alt="Traditional temple pavilion architecture" loading="lazy" />
-              </button>
-              <button type="button" class="photo-tile" data-full="assets/photos/shot-06.webp" data-caption="Lantern lamppost at sunset">
-                <img src="assets/photos/shot-06.webp" alt="Glowing lamppost against sunset clouds" loading="lazy" />
-              </button>
-              <button type="button" class="photo-tile" data-full="assets/photos/shot-07.webp" data-caption="Festive Ganesha portrait">
-                <img src="assets/photos/shot-07.webp" alt="Festive Ganesha idol under warm lights" loading="lazy" />
-              </button>
-              <button type="button" class="photo-tile" data-full="assets/photos/shot-08.webp" data-caption="Tabby cat resting on moss">
-                <img src="assets/photos/shot-08.webp" alt="Tabby cat portrait resting on moss" loading="lazy" />
-              </button>
-              <button type="button" class="photo-tile" data-full="assets/photos/shot-09.webp" data-caption="Composite light-in-hand edit">
-                <img src="assets/photos/shot-09.webp" alt="Double-exposure composite edit of hand holding glowing orb" loading="lazy" />
-              </button>
+            <div class="showcase-header">
+              <div class="showcase-title-group">
+                <p class="showcase-note">Portraits, golden-hour frames, double-exposure edits and graphic compositions.</p>
+                <h3 class="showcase-heading">OUR WORKS <span>Photography &amp; Design</span></h3>
+              </div>
             </div>
 
-            <div class="photo-actions-row">
+            <div class="showcase-stage" aria-roledescription="carousel" aria-label="Photography and design showcase">
+              <div class="showcase-glow" aria-hidden="true"></div>
+              <div class="showcase-deck" id="showcase-deck">
+                <button type="button" class="deck-card" data-index="0" data-full="assets/photos/shot-01.webp" data-caption="Morning Jasmine — Light &amp; Sky">
+                  <span class="deck-pill">Flora</span>
+                  <img src="assets/photos/shot-01.webp" alt="White jasmine flower framed against morning blue sky" loading="lazy" />
+                  <span class="deck-label">Morning Jasmine</span>
+                </button>
+                <button type="button" class="deck-card" data-index="1" data-full="assets/photos/shot-02.webp" data-caption="Sunlit Vine — Backlit Foliage">
+                  <span class="deck-pill">Nature</span>
+                  <img src="assets/photos/shot-02.webp" alt="White flower and green vines backlit by sunlight" loading="lazy" />
+                  <span class="deck-label">Sunlit Vine</span>
+                </button>
+                <button type="button" class="deck-card" data-index="2" data-full="assets/photos/shot-03.webp" data-caption="Night Sky — Long Exposure">
+                  <span class="deck-pill">Night</span>
+                  <img src="assets/photos/shot-03.webp" alt="Deep teal starry night sky" loading="lazy" />
+                  <span class="deck-label">Starry Night</span>
+                </button>
+                <button type="button" class="deck-card" data-index="3" data-full="assets/photos/shot-04.webp" data-caption="Dew Bloom — Shallow Depth">
+                  <span class="deck-pill">Macro</span>
+                  <img src="assets/photos/shot-04.webp" alt="Delicate white blossom in soft morning light" loading="lazy" />
+                  <span class="deck-label">Dew Bloom</span>
+                </button>
+                <button type="button" class="deck-card" data-index="4" data-full="assets/photos/shot-05.webp" data-caption="Temple Pavilion — Architecture">
+                  <span class="deck-pill">Architecture</span>
+                  <img src="assets/photos/shot-05.webp" alt="Traditional South Indian temple pavilion against clear sky" loading="lazy" />
+                  <span class="deck-label">Temple Pavilion</span>
+                </button>
+                <button type="button" class="deck-card" data-index="5" data-full="assets/photos/shot-06.webp" data-caption="Golden Hour Street — Dusk">
+                  <span class="deck-pill">Street</span>
+                  <img src="assets/photos/shot-06.webp" alt="Street silhouetted under golden-hour sunset sky" loading="lazy" />
+                  <span class="deck-label">Golden Hour Street</span>
+                </button>
+                <button type="button" class="deck-card" data-index="6" data-full="assets/photos/shot-07.webp" data-caption="Sunset Lantern — Warm Glow">
+                  <span class="deck-pill">Featured</span>
+                  <img src="assets/photos/shot-07.webp" alt="Glowing lantern lamppost against pastel sunset clouds" loading="lazy" />
+                  <span class="deck-label">Sunset Lantern</span>
+                </button>
+                <button type="button" class="deck-card" data-index="7" data-full="assets/photos/shot-08.webp" data-caption="Stone Steps Portrait — Natural Light">
+                  <span class="deck-pill">Portrait</span>
+                  <img src="assets/photos/shot-08.webp" alt="Ginger and white cat looking upward on stone steps" loading="lazy" />
+                  <span class="deck-label">Stone Steps</span>
+                </button>
+                <button type="button" class="deck-card" data-index="8" data-full="assets/photos/shot-09.webp" data-caption="Evening Blossom — Botanical">
+                  <span class="deck-pill">Macro</span>
+                  <img src="assets/photos/shot-09.webp" alt="Pale blossom nestled in dark foliage" loading="lazy" />
+                  <span class="deck-label">Evening Blossom</span>
+                </button>
+                <button type="button" class="deck-card" data-index="9" data-full="assets/photos/shot-10.webp" data-caption="Scarlet Ixora — Garden Frame">
+                  <span class="deck-pill">Botanical</span>
+                  <img src="assets/photos/shot-10.webp" alt="Red Ixora cluster framed by leaves" loading="lazy" />
+                  <span class="deck-label">Scarlet Ixora</span>
+                </button>
+                <button type="button" class="deck-card" data-index="10" data-full="assets/photos/shot-11.webp" data-caption="Light in Hand — Composite Edit">
+                  <span class="deck-pill">Composite</span>
+                  <img src="assets/photos/shot-11.webp" alt="Composite edit of a hand holding a glowing orb over dark water" loading="lazy" />
+                  <span class="deck-label">Light in Hand</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-controls">
+              <button type="button" class="deck-nav-btn" id="deck-prev" aria-label="Previous photo">←</button>
+              <span class="deck-counter" id="deck-counter">07 / 11</span>
+              <button type="button" class="deck-nav-btn" id="deck-next" aria-label="Next photo">→</button>
+            </div>
+
+            <div class="photo-actions-row showcase-footer">
               <div class="project-tags">
                 <span>Photoshop</span>
                 <span>Lightroom</span>
@@ -481,12 +521,10 @@
                 href="https://drive.google.com/drive/folders/1f76damDniBpVZ0_JMSHFYYdFNjEIVTsL?usp=sharing"
                 target="_blank"
                 rel="noopener"
-                class="project-repo-link project-repo-link-primary"
+                class="btn-white-pill"
               >
                 <span>More on Drive</span>
-                <svg class="icon-arrow-ne" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+                <span class="white-pill-badge" aria-hidden="true">↗</span>
               </a>
             </div>
           </article>

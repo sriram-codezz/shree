@@ -153,23 +153,82 @@
     });
   }
 
-  // Photography gallery lightbox
+  // Fanned showcase deck + lightbox
+  const deck = document.getElementById('showcase-deck');
+  const deckCards = deck ? Array.from(deck.querySelectorAll('.deck-card')) : [];
+  const prevBtn = document.getElementById('deck-prev');
+  const nextBtn = document.getElementById('deck-next');
+  const counterEl = document.getElementById('deck-counter');
   const lightbox = document.getElementById('photo-lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxClose = document.querySelector('.lightbox-close');
 
-  if (lightbox && lightboxImg && lightboxCaption) {
-    document.querySelectorAll('.photo-tile').forEach((tile) => {
-      tile.addEventListener('click', () => {
-        const img = tile.querySelector('img');
-        lightboxImg.src = tile.dataset.full || (img ? img.src : '');
-        lightboxImg.alt = img ? img.alt : '';
-        lightboxCaption.textContent = tile.dataset.caption || '';
-        lightbox.showModal();
+  if (deckCards.length > 0) {
+    let activeIdx = 6; // Start centered on Sunset Lantern (index 6 of 11)
+    const total = deckCards.length;
+
+    const renderDeck = () => {
+      deckCards.forEach((card, i) => {
+        let diff = i - activeIdx;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+
+        if (Math.abs(diff) <= 2) {
+          card.dataset.offset = String(diff);
+        } else {
+          card.dataset.offset = 'hidden';
+        }
+      });
+
+      if (counterEl) {
+        counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
+    };
+
+    const stepDeck = (delta) => {
+      activeIdx = (activeIdx + delta + total) % total;
+      renderDeck();
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => stepDeck(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepDeck(1));
+
+    deckCards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        if (i !== activeIdx) {
+          activeIdx = i;
+          renderDeck();
+          return;
+        }
+        if (lightbox && lightboxImg && lightboxCaption) {
+          const img = card.querySelector('img');
+          lightboxImg.src = card.dataset.full || (img ? img.src : '');
+          lightboxImg.alt = img ? img.alt : '';
+          lightboxCaption.textContent = card.dataset.caption || '';
+          lightbox.showModal();
+        }
       });
     });
 
+    // Touch swipe support on mobile
+    let touchStartX = null;
+    deck.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    deck.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 40) {
+        stepDeck(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    renderDeck();
+  }
+
+  if (lightbox) {
     if (lightboxClose) {
       lightboxClose.addEventListener('click', () => lightbox.close());
     }
