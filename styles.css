@@ -756,18 +756,6 @@ code {
   object-fit: contain;
 }
 
-.portrait-mouth {
-  position: absolute;
-  left: 30.69%;
-  top: 44.40%;
-  width: 20.96%;
-  height: 9.15%;
-  pointer-events: none;
-  transform-origin: 50% 45%;
-  animation: gentleSmile 5.2s ease-in-out infinite;
-  will-change: transform, filter;
-}
-
 .portrait-hair {
   position: absolute;
   left: 13.47%;
@@ -819,11 +807,6 @@ code {
 @keyframes hairBreeze {
   0%, 100% { transform: translate3d(-1.5px, 0, 0) rotate(-2.1deg) scale(1); }
   50% { transform: translate3d(3.2px, -1.6px, 0) rotate(2.4deg) scale(1.022); }
-}
-
-@keyframes gentleSmile {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); filter: brightness(1); }
-  50% { transform: translate3d(0, -1.8px, 0) scale(1.085, 1.05); filter: brightness(1.05); }
 }
 
 @keyframes eyeBlink {
@@ -2433,7 +2416,6 @@ a.contact-link-tile:hover {
   .portrait-glow,
   .portrait-rig,
   .portrait-hair,
-  .portrait-mouth,
   .eye-lid { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
