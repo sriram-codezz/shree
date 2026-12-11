@@ -3,9 +3,18 @@
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Startup editorial curtain
+  // Kinetic 3-beat startup sequence
   const startupEl = document.getElementById('startup-intro');
+  const skipBtn = document.getElementById('intro-skip');
+  const countEl = document.getElementById('intro-count');
+  const typedEl = document.getElementById('intro-typed');
+  const timers = [];
+  let introFinished = false;
+
   const finishStartup = () => {
+    if (introFinished) return;
+    introFinished = true;
+    timers.forEach((id) => clearTimeout(id));
     if (startupEl) startupEl.classList.add('is-done');
     document.body.classList.remove('is-intro');
     document.body.classList.add('is-ready');
@@ -14,8 +23,61 @@
   if (prefersReducedMotion || !startupEl) {
     finishStartup();
   } else {
-    window.setTimeout(finishStartup, 820);
+    startupEl.dataset.beat = '1';
+
+    // Beat 2: concentric rings + 00 -> 27 counter
+    timers.push(window.setTimeout(() => {
+      if (introFinished) return;
+      startupEl.dataset.beat = '2';
+      if (countEl) {
+        const start = performance.now();
+        const dur = 580;
+        const tick = (now) => {
+          if (introFinished) return;
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(eased * 27);
+          countEl.textContent = String(val).padStart(2, '0');
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }, 880));
+
+    // Beat 3: flash to warm alabaster + type "Sriram Kumar (Shree)"
+    timers.push(window.setTimeout(() => {
+      if (introFinished) return;
+      startupEl.dataset.beat = '3';
+      startupEl.classList.add('is-light');
+      if (typedEl) {
+        const targetText = 'Sriram Kumar (Shree)';
+        let idx = 0;
+        const typeNext = () => {
+          if (introFinished) return;
+          idx += 1;
+          typedEl.textContent = targetText.slice(0, idx);
+          if (idx < targetText.length) {
+            timers.push(window.setTimeout(typeNext, 26));
+          }
+        };
+        typeNext();
+      }
+    }, 1660));
+
+    timers.push(window.setTimeout(finishStartup, 2600));
+
+    if (skipBtn) {
+      skipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        finishStartup();
+      });
+    }
     startupEl.addEventListener('click', finishStartup, { once: true });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+        finishStartup();
+      }
+    }, { once: true });
   }
 
   // Smooth scroll progress bar (rAF throttled)

@@ -36,13 +36,48 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="is-intro">
-  <!-- Startup Splash Animation -->
-  <div class="startup-intro" id="startup-intro" aria-hidden="true">
-    <div class="startup-inner">
-      <img src="assets/logo.png" alt="" class="startup-logo" width="64" height="64" />
-      <p class="startup-title">Sriram Kumar <em>(Shree)</em></p>
-      <div class="startup-bar"><span></span></div>
+  <!-- Kinetic Startup Animation -->
+  <div class="startup-intro" id="startup-intro" data-beat="1" aria-hidden="true">
+    <div class="intro-bg-glow" aria-hidden="true"></div>
+
+    <!-- Beat 1: Kinetic Typography + Viewfinder Brackets -->
+    <div class="intro-scene intro-scene-1">
+      <div class="intro-bracket-box">
+        <span class="ib-corner ib-tl"></span>
+        <span class="ib-corner ib-tr"></span>
+        <span class="ib-corner ib-bl"></span>
+        <span class="ib-corner ib-br"></span>
+        <p class="intro-kicker-line">From systems to screen</p>
+        <p class="intro-kinetic-line">Build <em>boldly</em></p>
+      </div>
     </div>
+
+    <!-- Beat 2: Concentric Rings + Live Counter + Spark Star -->
+    <div class="intro-scene intro-scene-2">
+      <div class="intro-rings">
+        <span class="intro-ring ring-1"></span>
+        <span class="intro-ring ring-2"></span>
+        <span class="intro-ring ring-3"></span>
+        <div class="intro-counter-core">
+          <span class="intro-spark">✦</span>
+          <strong class="intro-count" id="intro-count">00</strong>
+          <small>LANGUAGES · VELORA IDE</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 3: Light Canvas + Portrait Logo + Typing Wordmark -->
+    <div class="intro-scene intro-scene-3">
+      <div class="intro-flash"></div>
+      <div class="intro-identity">
+        <img src="assets/logo.png" alt="" class="startup-logo" width="84" height="84" />
+        <p class="startup-title">
+          <span class="intro-typed" id="intro-typed"></span><span class="intro-cursor" aria-hidden="true"></span>
+        </p>
+      </div>
+    </div>
+
+    <button type="button" class="intro-skip" id="intro-skip">Skip</button>
   </div>
 
   <!-- Top Scroll Progress Hairline -->
