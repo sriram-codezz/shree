@@ -25,7 +25,8 @@
     content="First-year B.Tech AI &amp; DS student. Built Velora, a cloud IDE that runs code in 27 languages and uses AI to find, fix and explain errors. Runs local LLMs with Ollama."
   />
   <meta name="twitter:image" content="https://shree-codezz.vercel.app/assets/og-preview.png" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -34,13 +35,26 @@
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="is-intro">
+  <!-- Startup Splash Animation -->
+  <div class="startup-intro" id="startup-intro" aria-hidden="true">
+    <div class="startup-inner">
+      <img src="assets/logo.png" alt="" class="startup-logo" width="64" height="64" />
+      <p class="startup-title">Sriram Kumar <em>(Shree)</em></p>
+      <div class="startup-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <div class="page-bg" aria-hidden="true"></div>
 
   <!-- Top Navigation -->
   <header class="site-header" id="top">
     <div class="header-inner">
       <a href="#top" class="brand" aria-label="Sriram Kumar (Shree) home">
+        <img src="assets/logo.png" alt="" class="brand-logo" width="32" height="32" />
         <span class="brand-word">Shree</span>
       </a>
 
@@ -203,20 +217,58 @@
               </span>
               <div class="glass-text">
                 <strong>Local AI</strong>
-                <span>Ollama · Llama &amp; Qwen</span>
+                <span>Ollama · Llama 3.2</span>
               </div>
             </div>
 
-            <!-- Central Illustrated Portrait -->
+            <!-- Central Animated Portrait -->
             <div class="portrait-wrap">
               <div class="portrait-glow" aria-hidden="true"></div>
-              <img
-                src="assets/portrait.png"
-                alt="Illustrated portrait of Sriram Kumar (Shree)"
-                class="portrait-img"
-                width="668"
-                height="732"
-              />
+              <div class="portrait-rig">
+                <img
+                  src="assets/portrait.png"
+                  alt="Illustrated portrait of Sriram Kumar (Shree)"
+                  class="portrait-img"
+                  width="668"
+                  height="732"
+                />
+                <img
+                  src="assets/portrait-mouth.png"
+                  alt=""
+                  class="portrait-mouth"
+                  width="140"
+                  height="67"
+                  aria-hidden="true"
+                />
+                <img
+                  src="assets/portrait-hair.png"
+                  alt=""
+                  class="portrait-hair"
+                  width="395"
+                  height="210"
+                  aria-hidden="true"
+                />
+                <svg class="portrait-eyes" viewBox="0 0 668 732" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="lidLeftGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#c97141" />
+                      <stop offset="100%" stop-color="#a2542b" />
+                    </linearGradient>
+                    <linearGradient id="lidRightGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#d88251" />
+                      <stop offset="100%" stop-color="#b5643a" />
+                    </linearGradient>
+                  </defs>
+                  <g class="eye-lid eye-lid-left">
+                    <path d="M 195 247 Q 219 242 244 249 L 244 263 Q 219 269 195 262 Z" fill="url(#lidLeftGrad)" />
+                    <path d="M 196 261 Q 219 268 243 263" stroke="#1b120e" stroke-width="2.8" stroke-linecap="round" />
+                  </g>
+                  <g class="eye-lid eye-lid-right">
+                    <path d="M 302 246 Q 328 241 354 248 L 354 262 Q 328 268 302 262 Z" fill="url(#lidRightGrad)" />
+                    <path d="M 303 261 Q 328 267 353 262" stroke="#1b120e" stroke-width="2.8" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
             </div>
 
             <!-- Right Upper Glass Card: Multi-OS -->

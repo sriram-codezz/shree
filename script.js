@@ -1,6 +1,35 @@
 (() => {
   'use strict';
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Startup editorial curtain
+  const startupEl = document.getElementById('startup-intro');
+  const finishStartup = () => {
+    if (startupEl) startupEl.classList.add('is-done');
+    document.body.classList.remove('is-intro');
+    document.body.classList.add('is-ready');
+  };
+
+  if (prefersReducedMotion || !startupEl) {
+    finishStartup();
+  } else {
+    window.setTimeout(finishStartup, 820);
+    startupEl.addEventListener('click', finishStartup, { once: true });
+  }
+
+  // Smooth scroll progress bar (rAF throttled)
+  const progressBar = document.getElementById('scroll-progress');
+  let scrollTicking = false;
+  const updateScrollUI = () => {
+    scrollTicking = false;
+    if (progressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+  };
+
   const header = document.querySelector('.site-header');
   const navLinks = Array.from(document.querySelectorAll('.pill-nav .nav-link'));
   const sections = navLinks
@@ -13,6 +42,10 @@
     header.classList.toggle('is-scrolled', window.scrollY > 18);
     if (window.scrollY < 260) {
       navLinks.forEach((link) => link.classList.remove('is-active'));
+    }
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateScrollUI);
     }
   };
   window.addEventListener('scroll', syncHeaderScroll, { passive: true });
@@ -80,8 +113,18 @@
     });
   });
 
-  // Scroll reveal animation
+  // Scroll reveal animation with subtle sibling stagger
   const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  revealEls.forEach((el) => {
+    const parent = el.parentElement;
+    if (!parent) return;
+    const siblings = Array.from(parent.children).filter((c) => c.classList.contains('reveal'));
+    const idx = siblings.indexOf(el);
+    if (idx > 0 && siblings.length <= 6) {
+      el.style.setProperty('--reveal-delay', `${idx * 65}ms`);
+    }
+  });
+
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(
       (entries, obs) => {
@@ -92,7 +135,7 @@
           }
         });
       },
-      { rootMargin: '0px 0px -60px 0px', threshold: 0.08 }
+      { rootMargin: '0px 0px -50px 0px', threshold: 0.06 }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
@@ -101,7 +144,6 @@
 
   // Subtle desktop mouse parallax on outer floating cards
   const parallaxCards = Array.from(document.querySelectorAll('[data-parallax]'));
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReducedMotion && parallaxCards.length > 0) {
     const hero = document.querySelector('.hero');
     if (hero) {
