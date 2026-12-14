@@ -2,93 +2,7 @@
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // 3D perspective page fly-through startup (2-layer camera rig: tilt + scroll plane)
-  const pageTilt = document.getElementById('page-tilt');
-  const pagePlane = document.getElementById('page-plane');
-  const skipBtn = document.getElementById('intro-skip');
-  const navLinksAll = Array.from(document.querySelectorAll('.pill-nav .nav-link'));
-  let tiltAnim = null;
-  let planeAnim = null;
-  let introFinished = false;
-
-  const finishStartup = () => {
-    if (introFinished) return;
-    introFinished = true;
-    if (tiltAnim) { tiltAnim.cancel(); tiltAnim = null; }
-    if (planeAnim) { planeAnim.cancel(); planeAnim = null; }
-    if (pageTilt) pageTilt.style.transform = '';
-    if (pagePlane) {
-      pagePlane.style.transform = '';
-      pagePlane.style.filter = '';
-    }
-    document.body.classList.remove('is-intro');
-    document.body.classList.add('is-ready');
-    if (window.scrollY < 260) {
-      navLinksAll.forEach((link) => link.classList.remove('is-active'));
-    }
-  };
-
-  if (prefersReducedMotion || !pageTilt || !pagePlane || typeof pagePlane.animate !== 'function') {
-    finishStartup();
-  } else {
-    const startFlythrough = () => {
-      if (introFinished) return;
-      const vh = window.innerHeight || 820;
-      const totalH = pagePlane.scrollHeight;
-      const sweepMax = Math.max(800, totalH - vh);
-      const midSweep = Math.round(sweepMax * 0.45);
-      const zoomSweep = Math.round(sweepMax * 0.55);
-
-      tiltAnim = pageTilt.animate(
-        [
-          { offset: 0, transform: 'rotateX(32deg) scale(0.76)', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-          { offset: 0.12, transform: 'rotateX(32deg) scale(0.76)', easing: 'cubic-bezier(0.35, 0, 0.25, 1)' },
-          { offset: 0.54, transform: 'rotateX(26deg) scale(0.72)', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-          { offset: 0.68, transform: 'rotateX(16deg) scale(0.46)', easing: 'cubic-bezier(0.76, 0, 0.24, 1)' },
-          { offset: 0.86, transform: 'rotateX(14deg) scale(0.84)', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-          { offset: 1, transform: 'rotateX(0deg) scale(1)' }
-        ],
-        { duration: 3400, fill: 'forwards' }
-      );
-
-      planeAnim = pagePlane.animate(
-        [
-          { offset: 0, transform: 'translate3d(0, 0px, 0)', filter: 'blur(0px)', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-          { offset: 0.12, transform: 'translate3d(0, 0px, 0)', filter: 'blur(0px)', easing: 'cubic-bezier(0.35, 0, 0.25, 1)' },
-          { offset: 0.34, transform: `translate3d(0, -${midSweep}px, 0)`, filter: 'blur(0px)', easing: 'cubic-bezier(0.35, 0, 0.25, 1)' },
-          { offset: 0.54, transform: `translate3d(0, -${sweepMax}px, 0)`, filter: 'blur(0px)', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-          { offset: 0.68, transform: `translate3d(0, -${zoomSweep}px, 0)`, filter: 'blur(0.6px)', easing: 'cubic-bezier(0.76, 0, 0.24, 1)' },
-          { offset: 0.86, transform: 'translate3d(0, 0px, 0)', filter: 'blur(0px)', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-          { offset: 1, transform: 'translate3d(0, 0px, 0)', filter: 'blur(0px)' }
-        ],
-        { duration: 3400, fill: 'forwards' }
-      );
-
-      planeAnim.onfinish = finishStartup;
-    };
-
-    if (document.readyState === 'complete') {
-      requestAnimationFrame(startFlythrough);
-    } else {
-      window.addEventListener('load', () => requestAnimationFrame(startFlythrough), { once: true });
-      window.setTimeout(() => {
-        if (!planeAnim && !introFinished) startFlythrough();
-      }, 450);
-    }
-
-    if (skipBtn) {
-      skipBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        finishStartup();
-      });
-    }
-    window.addEventListener('keydown', (e) => {
-      if (!introFinished && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) {
-        finishStartup();
-      }
-    }, { once: true });
-  }
+  const isIntroActive = () => document.documentElement.classList.contains('is-intro');
 
   // Smooth scroll progress bar (rAF throttled)
   const progressBar = document.getElementById('scroll-progress');
@@ -127,7 +41,7 @@
   if ('IntersectionObserver' in window && sections.length > 0) {
     const navObserver = new IntersectionObserver(
       (entries) => {
-        if (!introFinished) return;
+        if (isIntroActive()) return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const id = entry.target.id;
@@ -221,7 +135,7 @@
     const hero = document.querySelector('.hero');
     if (hero) {
       hero.addEventListener('mousemove', (e) => {
-        if (window.innerWidth < 920) return;
+        if (isIntroActive() || window.innerWidth < 920) return;
         const rect = hero.getBoundingClientRect();
         const relX = (e.clientX - rect.left) / rect.width - 0.5;
         const relY = (e.clientY - rect.top) / rect.height - 0.5;
