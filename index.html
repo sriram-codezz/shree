@@ -35,8 +35,10 @@
   />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="intro.css" />
+  <link rel="stylesheet" href="animations.css" />
   <script>
     (function () {
+      document.documentElement.classList.add('js');
       try {
         var force = /(?:^|[?&])intro=1(?:&|$)/.test(location.search);
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,6 +46,8 @@
         try { seen = sessionStorage.getItem('shree_intro_seen') === '1'; } catch (e) {}
         if (!reduced && (force || !seen)) {
           document.documentElement.classList.add('is-intro', 'intro-pending');
+        } else {
+          document.documentElement.classList.add('anim-hero-pending');
         }
       } catch (e) {}
     })();
@@ -51,6 +55,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
   <script defer src="intro.js"></script>
   <script defer src="script.js"></script>
+  <script defer src="animations.js"></script>
 </head>
 <body>
   <!-- Top Scroll Progress Hairline -->
@@ -62,7 +67,7 @@
     <div id="intro-sheet">
 
   <!-- Top Navigation -->
-  <header class="site-header" id="top">
+  <header class="site-header" id="top" data-anim="nav">
     <div class="header-inner">
       <a href="#top" class="brand" aria-label="Sriram Kumar (Shree) home">
         <img src="assets/logo.png" alt="" class="brand-logo" width="32" height="32" />
@@ -107,9 +112,15 @@
   <main>
     <!-- HERO SECTION -->
     <section class="hero" aria-label="Introduction">
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="hero-decor decor-blob decor-blob-1" data-depth="-12"></span>
+        <span class="hero-decor decor-blob decor-blob-2" data-depth="14"></span>
+        <span class="hero-decor decor-glyph decor-glyph-1" data-depth="10">{ }</span>
+        <span class="hero-decor decor-glyph decor-glyph-2" data-depth="-9">&lt;/&gt;</span>
+      </div>
       <div class="hero-container">
         <!-- Rotating Circular Stamp (Top Right) -->
-        <a href="#contact" class="circular-stamp" aria-label="Open to remote, part-time internships">
+        <a href="#contact" class="circular-stamp" aria-label="Open to remote, part-time internships" data-anim="hero-stamp">
           <svg class="stamp-ring" viewBox="0 0 120 120" aria-hidden="true">
             <defs>
               <path id="stampCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
@@ -126,15 +137,15 @@
         <!-- Center Editorial Headline -->
         <div class="hero-copy">
           <p class="hero-kicker">Sriram Kumar (Shree) · B.Tech AI &amp; DS · Salem, TN</p>
-          <h1 class="hero-title">
-            Software,<br />
-            <em>from systems to screen.</em>
+          <h1 class="hero-title" data-anim="hero-title">
+            <span class="line-mask"><span class="line-inner">Software,</span></span>
+            <span class="line-mask"><span class="line-inner"><em>from systems to screen.</em></span></span>
           </h1>
-          <p class="hero-subtitle">
+          <p class="hero-subtitle" data-anim="hero-subtitle">
             First-year student at V.S.B. Engineering College. I built Velora, a cloud IDE that runs code in 27 languages and uses AI to find, fix and explain errors. Right now I'm building a real-time voice assistant.
           </p>
 
-          <div class="hero-cta-row">
+          <div class="hero-cta-row" data-anim="hero-ctas">
             <a href="https://velora-ide.vercel.app/" target="_blank" rel="noopener" class="btn-dark-pill btn-hero-primary">
               <span>Try Velora</span>
               <svg class="icon-arrow-ne" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -163,7 +174,7 @@
           </svg>
 
           <!-- Outer Left Floating Square Card -->
-          <a href="#projects" class="outer-float-card outer-float-left" data-parallax="18">
+          <a href="#projects" class="outer-float-card outer-float-left" data-parallax="18" data-anim="hero-card">
             <div class="float-icon-circle" aria-hidden="true">
               <svg viewBox="0 0 20 20" fill="none">
                 <path d="M6 7L3.5 10L6 13M14 7L16.5 10L14 13M11.5 5.5L8.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -180,6 +191,7 @@
             rel="noopener"
             class="outer-float-card outer-float-right"
             data-parallax="22"
+            data-anim="hero-card"
           >
             <div class="float-icon-circle" aria-hidden="true">
               <svg viewBox="0 0 20 20" fill="none">
@@ -199,6 +211,8 @@
               target="_blank"
               rel="noopener"
               class="orbit-card orbit-github"
+              data-anim="hero-orbit"
+              data-depth="6"
             >
               <svg class="github-mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z" />
@@ -207,7 +221,7 @@
             </a>
 
             <!-- Left Upper Glass Card: Velora -->
-            <a href="https://velora-ide.vercel.app/" target="_blank" rel="noopener" class="orbit-card orbit-glass orbit-llm">
+            <a href="https://velora-ide.vercel.app/" target="_blank" rel="noopener" class="orbit-card orbit-glass orbit-llm" data-anim="hero-orbit" data-depth="10">
               <span class="glass-badge badge-lime" aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none">
                   <path d="M5.5 5.5L3 8L5.5 10.5M10.5 5.5L13 8L10.5 10.5M9 4.5L7 11.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
@@ -220,7 +234,7 @@
             </a>
 
             <!-- Left Front Glass Card: Local AI -->
-            <div class="orbit-card orbit-glass orbit-web">
+            <div class="orbit-card orbit-glass orbit-web" data-anim="hero-orbit" data-depth="-8">
               <span class="glass-badge badge-lavender" aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none">
                   <path d="M8 2.5V5M8 11V13.5M2.5 8H5M11 8H13.5M4.1 4.1L5.9 5.9M10.1 10.1L11.9 11.9M11.9 4.1L10.1 5.9M5.9 10.1L4.1 11.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
@@ -233,7 +247,7 @@
             </div>
 
             <!-- Central Animated Portrait -->
-            <div class="portrait-wrap">
+            <div class="portrait-wrap" data-anim="hero-portrait">
               <div class="portrait-glow" aria-hidden="true"></div>
               <div class="portrait-rig">
                 <img
@@ -275,7 +289,7 @@
             </div>
 
             <!-- Right Upper Glass Card: Multi-OS -->
-            <div class="orbit-card orbit-glass orbit-os">
+            <div class="orbit-card orbit-glass orbit-os" data-anim="hero-orbit" data-depth="9">
               <span class="glass-badge badge-amber" aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none">
                   <path d="M3 4.5H13V11.5H3V4.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
@@ -289,7 +303,7 @@
             </div>
 
             <!-- Right Lower Dark Card: Short Recognition Mention -->
-            <a href="#recognition" class="orbit-card orbit-dark orbit-rank">
+            <a href="#recognition" class="orbit-card orbit-dark orbit-rank" data-anim="hero-orbit" data-depth="-11" data-shine="true">
               <div class="dark-card-head">
                 <span class="dark-dot" aria-hidden="true"></span>
                 <span>Code Galatta</span>
@@ -305,7 +319,7 @@
           </div>
 
           <!-- Bottom-Left Editorial Proof -->
-          <div class="hero-corner hero-corner-left">
+          <div class="hero-corner hero-corner-left" data-anim="hero-stamp">
             <span class="corner-rule" aria-hidden="true"></span>
             <p class="corner-label">Open to remote,<br />part-time internships.</p>
             <div class="corner-chips">
@@ -317,7 +331,7 @@
           </div>
 
           <!-- Bottom-Right Editorial Motto -->
-          <div class="hero-corner hero-corner-right">
+          <div class="hero-corner hero-corner-right" data-anim="hero-stamp">
             <span class="corner-star" aria-hidden="true">✦</span>
             <span class="corner-rule" aria-hidden="true"></span>
             <p class="corner-label">V.S.B. Engineering College<br />Class of 2030.</p>
@@ -331,22 +345,22 @@
       <div class="container">
         <div class="about-grid reveal">
           <div class="about-heading-col">
-            <span class="eyebrow">01 · About</span>
-            <h2 class="section-title">
-              Curious builder,<br />
-              <em>systems to AI.</em>
+            <span class="eyebrow" data-anim="section-num">01 · About</span>
+            <h2 class="section-title" data-anim="section-title">
+              <span class="line-mask"><span class="line-inner">Curious builder,</span></span>
+              <span class="line-mask"><span class="line-inner"><em>systems to AI.</em></span></span>
             </h2>
           </div>
 
-          <div class="about-body-col">
-            <p class="lead-copy">
+          <div class="about-body-col" data-stagger="90">
+            <p class="lead-copy" data-anim="fade-up">
               I started with C and front-end web, then got curious about what runs underneath: operating systems, local AI and the tools developers use every day. Velora grew out of that.
             </p>
-            <p class="body-copy">
+            <p class="body-copy" data-anim="fade-up">
               Debugging frustrated me, so I built a compiler that helps students through it. I build with AI coding tools.
             </p>
 
-            <div class="now-bar">
+            <div class="now-bar" data-anim="fade-up">
               <span class="now-label">Now</span>
               <p>Building a real-time voice assistant &middot; Learning React &amp; TypeScript.</p>
             </div>
@@ -360,25 +374,26 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="eyebrow">02 · Projects</span>
-            <h2 class="section-title">
-              Things I've built<br />
-              <em>&amp; shipping next.</em>
+            <span class="eyebrow" data-anim="section-num">02 · Projects</span>
+            <h2 class="section-title" data-anim="section-title">
+              <span class="line-mask"><span class="line-inner">Things I've built</span></span>
+              <span class="line-mask"><span class="line-inner"><em>&amp; shipping next.</em></span></span>
             </h2>
           </div>
 
           <div class="filter-pills" role="tablist" aria-label="Filter projects by category">
-            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">AI</button>
-            <button type="button" class="filter-pill" data-filter="web" role="tab" aria-selected="false">Web</button>
-            <button type="button" class="filter-pill" data-filter="progress" role="tab" aria-selected="false">In Progress</button>
-            <button type="button" class="filter-pill" data-filter="creative" role="tab" aria-selected="false">Creative</button>
+            <span class="filter-pill-indicator" aria-hidden="true"></span>
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true" data-anim="filter-pill">All</button>
+            <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false" data-anim="filter-pill">AI</button>
+            <button type="button" class="filter-pill" data-filter="web" role="tab" aria-selected="false" data-anim="filter-pill">Web</button>
+            <button type="button" class="filter-pill" data-filter="progress" role="tab" aria-selected="false" data-anim="filter-pill">In Progress</button>
+            <button type="button" class="filter-pill" data-filter="creative" role="tab" aria-selected="false" data-anim="filter-pill">Creative</button>
           </div>
         </div>
 
-        <div class="projects-grid">
+        <div class="projects-grid" data-stagger="90">
           <!-- Project 01 (Featured): Velora -->
-          <article class="project-card project-card-featured reveal" data-category="web ai">
+          <article class="project-card project-card-featured reveal" data-category="web ai" data-anim="tilt-card" data-tilt="true">
             <div class="project-top">
               <div class="project-badges">
                 <span class="project-badge badge-amber">Featured · Cloud IDE</span>
@@ -436,7 +451,7 @@
           </article>
 
           <!-- Project 02: Local AI -->
-          <article class="project-card reveal" data-category="ai">
+          <article class="project-card reveal" data-category="ai" data-anim="tilt-card" data-tilt="true">
             <div class="project-top">
               <span class="project-badge badge-lime">Local AI</span>
               <span class="project-index">02</span>
@@ -453,7 +468,7 @@
           </article>
 
           <!-- Project 03: In progress -->
-          <article class="project-card reveal" data-category="progress ai">
+          <article class="project-card reveal" data-category="progress ai" data-anim="tilt-card" data-tilt="true">
             <div class="project-top">
               <span class="project-badge badge-lavender">In Progress</span>
               <span class="project-index">03</span>
@@ -470,7 +485,7 @@
           </article>
 
           <!-- Project 04: This site -->
-          <article class="project-card reveal" data-category="web">
+          <article class="project-card reveal" data-category="web" data-anim="tilt-card" data-tilt="true">
             <div class="project-top">
               <span class="project-badge badge-amber">Web · Portfolio</span>
               <span class="project-index">04</span>
@@ -487,7 +502,7 @@
           </article>
 
           <!-- Project 05: Visual work (Fanned Showcase) -->
-          <article class="project-card project-card-featured project-showcase-dark reveal" data-category="creative">
+          <article class="project-card project-card-featured project-showcase-dark reveal" data-category="creative" data-anim="tilt-card" data-tilt="true">
             <div class="project-top">
               <span class="project-badge badge-dark-pill">Visual Work · 11 Shots</span>
               <span class="project-index">05</span>
@@ -563,7 +578,7 @@
 
             <div class="showcase-controls">
               <button type="button" class="deck-nav-btn" id="deck-prev" aria-label="Previous photo">←</button>
-              <span class="deck-counter" id="deck-counter">07 / 11</span>
+              <span class="deck-counter-wrap"><span class="deck-counter" id="deck-counter">07 / 11</span></span>
               <button type="button" class="deck-nav-btn" id="deck-next" aria-label="Next photo">→</button>
             </div>
 
@@ -594,10 +609,10 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="eyebrow">03 · Skills</span>
-            <h2 class="section-title">
-              Tools, systems<br />
-              <em>&amp; what I'm learning.</em>
+            <span class="eyebrow" data-anim="section-num">03 · Skills</span>
+            <h2 class="section-title" data-anim="section-title">
+              <span class="line-mask"><span class="line-inner">Tools, systems</span></span>
+              <span class="line-mask"><span class="line-inner"><em>&amp; what I'm learning.</em></span></span>
             </h2>
           </div>
           <p class="section-aside">
@@ -605,40 +620,40 @@
           </p>
         </div>
 
-        <div class="skills-bento skills-bento-five">
+        <div class="skills-bento skills-bento-five" data-stagger="85">
           <!-- Code -->
-          <div class="bento-card bento-span-2 reveal">
-            <div class="bento-icon badge-lime" aria-hidden="true">
+          <div class="bento-card bento-span-2 reveal" data-anim="fade-up" data-tilt="true">
+            <div class="bento-icon badge-lime" aria-hidden="true" data-speed="0.12" data-float="true">
               <svg viewBox="0 0 20 20" fill="none">
                 <path d="M7 6.5L3.5 10L7 13.5M13 6.5L16.5 10L13 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>
             <h3>Code</h3>
             <ul class="skill-chip-list">
-              <li>C</li>
-              <li>HTML &amp; CSS</li>
-              <li>Git &amp; GitHub</li>
+              <li data-speed="0.05" data-float="true">C</li>
+              <li data-speed="-0.04" data-float="true">HTML &amp; CSS</li>
+              <li data-speed="0.08" data-float="true">Git &amp; GitHub</li>
             </ul>
           </div>
 
           <!-- AI -->
-          <div class="bento-card bento-span-2 reveal">
-            <div class="bento-icon badge-lavender" aria-hidden="true">
+          <div class="bento-card bento-span-2 reveal" data-anim="fade-up" data-tilt="true">
+            <div class="bento-icon badge-lavender" aria-hidden="true" data-speed="-0.08" data-float="true">
               <svg viewBox="0 0 20 20" fill="none">
                 <path d="M10 3.5V6M10 14V16.5M3.5 10H6M14 10H16.5M5.4 5.4L7.2 7.2M12.8 12.8L14.6 14.6M14.6 5.4L12.8 7.2M7.2 12.8L5.4 14.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
               </svg>
             </div>
             <h3>AI</h3>
             <ul class="skill-chip-list">
-              <li>Ollama (local LLMs)</li>
-              <li>Gemini API</li>
-              <li>AI-assisted development</li>
+              <li data-speed="-0.05" data-float="true">Ollama (local LLMs)</li>
+              <li data-speed="0.07" data-float="true">Gemini API</li>
+              <li data-speed="-0.03" data-float="true">AI-assisted development</li>
             </ul>
           </div>
 
           <!-- Systems -->
-          <div class="bento-card bento-span-2 reveal">
-            <div class="bento-icon badge-amber" aria-hidden="true">
+          <div class="bento-card bento-span-2 reveal" data-anim="fade-up" data-tilt="true">
+            <div class="bento-icon badge-amber" aria-hidden="true" data-speed="0.14" data-float="true">
               <svg viewBox="0 0 20 20" fill="none">
                 <rect x="3" y="4" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6" />
                 <path d="M7 17H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
@@ -646,16 +661,16 @@
             </div>
             <h3>Systems</h3>
             <ul class="skill-chip-list">
-              <li>Linux (Ubuntu, Mint, Fedora KDE)</li>
-              <li>Windows</li>
-              <li>Multi-boot setups</li>
-              <li>WineHQ &amp; Waydroid</li>
+              <li data-speed="0.06" data-float="true">Linux (Ubuntu, Mint, Fedora KDE)</li>
+              <li data-speed="-0.06" data-float="true">Windows</li>
+              <li data-speed="0.09" data-float="true">Multi-boot setups</li>
+              <li data-speed="-0.04" data-float="true">WineHQ &amp; Waydroid</li>
             </ul>
           </div>
 
           <!-- Creative -->
-          <div class="bento-card bento-card-dark bento-span-3 reveal">
-            <div class="bento-icon badge-stone" aria-hidden="true">
+          <div class="bento-card bento-card-dark bento-span-3 reveal" data-anim="fade-up" data-tilt="true">
+            <div class="bento-icon badge-stone" aria-hidden="true" data-speed="-0.1" data-float="true">
               <svg viewBox="0 0 20 20" fill="none">
                 <path d="M4 6.5H6.5L8 4.5H12L13.5 6.5H16C16.8 6.5 17.5 7.2 17.5 8V15C17.5 15.8 16.8 16.5 16 16.5H4C3.2 16.5 2.5 15.8 2.5 15V8C2.5 7.2 3.2 6.5 4 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
                 <circle cx="10" cy="11.2" r="2.6" stroke="currentColor" stroke-width="1.5" />
@@ -663,10 +678,10 @@
             </div>
             <h3>Creative</h3>
             <ul class="skill-chip-list">
-              <li>Photoshop</li>
-              <li>Lightroom</li>
-              <li>Canva</li>
-              <li>CapCut</li>
+              <li data-speed="0.04" data-float="true">Photoshop</li>
+              <li data-speed="-0.05" data-float="true">Lightroom</li>
+              <li data-speed="0.07" data-float="true">Canva</li>
+              <li data-speed="-0.06" data-float="true">CapCut</li>
             </ul>
             <a
               href="https://drive.google.com/drive/folders/1yYzlCDctVVEM1MGWtIilyjEvL0kNcN3H?usp=sharing"
@@ -682,8 +697,8 @@
           </div>
 
           <!-- Learning -->
-          <div class="bento-card bento-span-3 reveal">
-            <div class="bento-icon badge-lime" aria-hidden="true">
+          <div class="bento-card bento-span-3 reveal" data-anim="fade-up" data-tilt="true">
+            <div class="bento-icon badge-lime" aria-hidden="true" data-speed="0.09" data-float="true">
               <svg viewBox="0 0 20 20" fill="none">
                 <path d="M4 14L8.5 9.5L11.5 12.5L16 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -691,8 +706,8 @@
             <h3>Learning</h3>
             <p class="bento-desc">Expanding from static pages and C fundamentals into modern full-stack web tooling.</p>
             <ul class="skill-chip-list">
-              <li>React</li>
-              <li>TypeScript</li>
+              <li data-speed="0.08" data-float="true">React</li>
+              <li data-speed="-0.05" data-float="true">TypeScript</li>
             </ul>
           </div>
         </div>
@@ -705,11 +720,16 @@
         <div class="edu-layout">
           <!-- Education Column -->
           <div class="edu-col reveal">
-            <span class="eyebrow">04 · Education</span>
-            <h2 class="section-title">Academic<br /><em>foundation.</em></h2>
+            <span class="eyebrow" data-anim="section-num">04 · Education</span>
+            <h2 class="section-title" data-anim="section-title">
+              <span class="line-mask"><span class="line-inner">Academic</span></span>
+              <span class="line-mask"><span class="line-inner"><em>foundation.</em></span></span>
+            </h2>
 
-            <div class="timeline-list">
-              <div class="timeline-item">
+            <div class="timeline-list" data-anim="timeline">
+              <span class="timeline-track" aria-hidden="true"><span class="timeline-track-fill"></span></span>
+              <div class="timeline-item" data-anim="fade-up">
+                <span class="timeline-dot" aria-hidden="true"></span>
                 <div class="timeline-meta">
                   <span class="timeline-year">2026–2030 (expected) · First year</span>
                   <span class="timeline-loc">Karur</span>
@@ -718,7 +738,8 @@
                 <p class="timeline-role">V.S.B. Engineering College</p>
               </div>
 
-              <div class="timeline-item">
+              <div class="timeline-item" data-anim="fade-up">
+                <span class="timeline-dot" aria-hidden="true"></span>
                 <div class="timeline-meta">
                   <span class="timeline-year">2026</span>
                   <span class="timeline-loc">Tamil Nadu State Board</span>
@@ -731,8 +752,11 @@
 
           <!-- Recognition Column -->
           <div class="edu-col reveal" id="recognition">
-            <span class="eyebrow">05 · Recognition</span>
-            <h2 class="section-title">Competitive<br /><em>milestone.</em></h2>
+            <span class="eyebrow" data-anim="section-num">05 · Recognition</span>
+            <h2 class="section-title" data-anim="section-title">
+              <span class="line-mask"><span class="line-inner">Competitive</span></span>
+              <span class="line-mask"><span class="line-inner"><em>milestone.</em></span></span>
+            </h2>
 
             <div class="achievement-cards">
               <a
@@ -740,9 +764,11 @@
                 target="_blank"
                 rel="noopener"
                 class="achievement-card achievement-highlight"
+                data-anim="fade-up"
+                data-tilt="true"
               >
                 <div class="ach-head">
-                  <span class="ach-pill">As of Dec 2026</span>
+                  <span class="ach-pill" data-shine="true">As of Dec 2026</span>
                   <span class="ach-arrow" aria-hidden="true">↗</span>
                 </div>
                 <h3>#1 on the Code Galatta overall leaderboard</h3>
@@ -757,7 +783,7 @@
     <!-- COMMUNITY SECTION (Standalone, separate from Recognition) -->
     <section class="section community-section" id="community">
       <div class="container">
-        <div class="community-band reveal">
+        <div class="community-band reveal" data-anim="fade-up">
           <div class="community-left">
             <span class="eyebrow">Community</span>
             <h3>Volunteer — Salem Youth Team Social Welfare Trust &middot; 2026</h3>
@@ -773,10 +799,10 @@
     <section class="section contact-section" id="contact">
       <div class="container">
         <div class="contact-card reveal">
-          <span class="eyebrow">06 · Contact</span>
-          <h2 class="contact-title">
-            Let's build something<br />
-            <em>together.</em>
+          <span class="eyebrow" data-anim="section-num">06 · Contact</span>
+          <h2 class="contact-title" data-anim="section-title">
+            <span class="line-mask"><span class="line-inner">Let's build something</span></span>
+            <span class="line-mask"><span class="line-inner"><em>together.</em></span></span>
           </h2>
           <p class="contact-subtitle">
             Open to remote, part-time internships, starting now.
@@ -790,20 +816,20 @@
               </svg>
             </a>
             <button type="button" class="btn-light-pill" id="copy-email-btn" data-email="shree.prof.oz@gmail.com">
-              <span>Copy</span>
+              <span class="copy-label">Copy</span><span class="copy-done" aria-hidden="true">Copied!</span>
             </button>
           </div>
 
-          <div class="contact-links-grid contact-links-three">
-            <div class="contact-link-tile">
+          <div class="contact-links-grid contact-links-three" data-stagger="85">
+            <div class="contact-link-tile" data-anim="fade-up" data-tilt="true">
               <span class="tile-label">Email</span>
               <span class="tile-value">shree.prof.oz@gmail.com</span>
             </div>
-            <a href="https://github.com/sriram-codezz" target="_blank" rel="noopener" class="contact-link-tile">
+            <a href="https://github.com/sriram-codezz" target="_blank" rel="noopener" class="contact-link-tile" data-anim="fade-up" data-tilt="true">
               <span class="tile-label">GitHub</span>
               <span class="tile-value">sriram-codezz ↗</span>
             </a>
-            <a href="https://www.linkedin.com/in/sriram-kumar-1178a7454" target="_blank" rel="noopener" class="contact-link-tile">
+            <a href="https://www.linkedin.com/in/sriram-kumar-1178a7454" target="_blank" rel="noopener" class="contact-link-tile" data-anim="fade-up" data-tilt="true">
               <span class="tile-label">LinkedIn</span>
               <span class="tile-value">Sriram Kumar ↗</span>
             </a>
@@ -824,6 +850,13 @@
         <a href="https://www.linkedin.com/in/sriram-kumar-1178a7454" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
+    <div class="footer-wordmark" aria-hidden="true" data-anim="wordmark">
+      <span class="footer-letter" style="--letter-idx: 0">S</span>
+      <span class="footer-letter" style="--letter-idx: 1">H</span>
+      <span class="footer-letter" style="--letter-idx: 2">R</span>
+      <span class="footer-letter" style="--letter-idx: 3">E</span>
+      <span class="footer-letter" style="--letter-idx: 4">E</span>
+    </div>
   </footer>
 
   <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Photo preview">
@@ -834,6 +867,8 @@
 
     </div>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <div id="intro-ui" aria-hidden="true">
     <div id="intro-title-block" class="intro-title-block">

@@ -1,0 +1,1018 @@
+/* ==========================================================================
+   Shree° Portfolio — Motion & Editorial Animation System
+   ========================================================================== */
+
+:root {
+  --ease-maily: cubic-bezier(0.22, 1, 0.36, 1);
+  --anim-speed: 1;
+  --anim-duration-fast: calc(600ms * var(--anim-speed));
+  --anim-duration: calc(750ms * var(--anim-speed));
+  --anim-duration-slow: calc(900ms * var(--anim-speed));
+  --tilt-enter-x: 18deg;
+}
+
+/* ==========================================================================
+   13. Smooth Scroll & Intro Handoff Safety
+   ========================================================================== */
+
+html:not(.is-intro) {
+  scroll-behavior: smooth;
+}
+
+html.is-intro .hero-ambient {
+  display: none;
+}
+
+html.is-intro .orbit-card,
+html.is-intro .hero-decor,
+html.is-intro [data-float="true"],
+html.is-intro [data-shine="true"]::after {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   1. Hero Load Sequence (Progressive Enhancement via html.js.anim-hero-pending)
+   ========================================================================== */
+
+/* Nav fade down (300ms) */
+html.js.anim-hero-pending [data-anim="nav"]:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0);
+}
+
+html.js:not(.is-intro):not(.is-hero-settled) [data-anim="nav"] {
+  transition:
+    opacity calc(300ms * var(--anim-speed)) var(--ease-maily),
+    transform calc(300ms * var(--anim-speed)) var(--ease-maily),
+    background-color 0.3s ease,
+    backdrop-filter 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Stamps pop in */
+html.js.anim-hero-pending [data-anim="hero-stamp"]:not(.is-revealed) {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+html.js:not(.is-intro):not(.is-hero-settled) [data-anim="hero-stamp"] {
+  transition:
+    opacity var(--anim-duration-fast) var(--ease-maily),
+    transform var(--anim-duration-fast) var(--ease-maily);
+}
+
+/* Masked Hero Title Line Rise (120ms line stagger, italic descender safe) */
+[data-anim="hero-title"] .line-mask,
+[data-anim="section-title"] .line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+[data-anim="hero-title"] .line-inner,
+[data-anim="section-title"] .line-inner {
+  display: block;
+}
+
+html.js.anim-hero-pending [data-anim="hero-title"]:not(.is-revealed) .line-inner {
+  opacity: 0;
+  transform: translate3d(0, 110%, 0);
+}
+
+html.js:not(.is-intro):not(.is-hero-settled) [data-anim="hero-title"] .line-inner {
+  transition:
+    opacity var(--anim-duration-fast) var(--ease-maily),
+    transform var(--anim-duration) var(--ease-maily);
+  will-change: transform, opacity;
+}
+
+html.js:not(.is-intro):not(.is-hero-settled) [data-anim="hero-title"] .line-mask:nth-child(2) .line-inner {
+  transition-delay: calc(120ms * var(--anim-speed));
+}
+
+html.js.is-hero-settled [data-anim="hero-title"] .line-inner {
+  will-change: auto;
+}
+
+/* Subtitle & CTAs fade up */
+html.js.anim-hero-pending [data-anim="hero-subtitle"]:not(.is-revealed),
+html.js.anim-hero-pending [data-anim="hero-ctas"]:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+html.js:not(.is-intro):not(.is-hero-settled) [data-anim="hero-subtitle"],
+html.js:not(.is-intro):not(.is-hero-settled) [data-anim="hero-ctas"] {
+  transition:
+    opacity var(--anim-duration-fast) var(--ease-maily),
+    transform var(--anim-duration) var(--ease-maily);
+}
+
+/* Portrait & Outer Float Cards 3D Tilt -> Flat */
+html.js.anim-hero-pending [data-anim="hero-portrait"]:not(.is-revealed) {
+  opacity: 0;
+  transform: perspective(1200px) rotateX(var(--tilt-enter-x)) translate3d(0, 50px, 0);
+}
+
+html.js.anim-hero-pending [data-anim="hero-card"].outer-float-left:not(.is-revealed) {
+  opacity: 0;
+  transform: perspective(1200px) rotateX(var(--tilt-enter-x)) translate3d(0, 50px, 0) rotate(-4deg);
+}
+
+html.js.anim-hero-pending [data-anim="hero-card"].outer-float-right:not(.is-revealed) {
+  opacity: 0;
+  transform: perspective(1200px) rotateX(var(--tilt-enter-x)) translate3d(0, 50px, 0) rotate(4deg);
+}
+
+html.js:not(.is-intro):not(.is-hero-settled) [data-anim="hero-portrait"],
+html.js:not(.is-intro):not(.is-hero-settled) [data-anim="hero-card"] {
+  transition:
+    opacity var(--anim-duration) var(--ease-maily),
+    transform var(--anim-duration-slow) var(--ease-maily),
+    box-shadow 0.35s var(--ease-out);
+}
+
+/* Once settled, avoid leaving a transform transition clobbering script.js inline mouse-parallax */
+html.js.is-hero-settled .outer-float-card {
+  transition: box-shadow 0.35s var(--ease-out);
+}
+
+/* Hero Orbit Badges Pop In (respecting --anim-delay) */
+html.js.anim-hero-pending [data-anim="hero-orbit"]:not(.is-revealed) {
+  opacity: 0;
+  scale: 0.78;
+}
+
+html.js:not(.is-intro) [data-anim="hero-orbit"] {
+  transition:
+    opacity var(--anim-duration-fast) var(--ease-maily) var(--anim-delay, 0ms),
+    scale var(--anim-duration-fast) var(--ease-maily) var(--anim-delay, 0ms),
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+html.js.is-hero-settled [data-anim="hero-orbit"] {
+  transition-delay: 0ms;
+}
+
+/* ==========================================================================
+   2. Floating Hero Badges & Ambient Depth Decor
+   ========================================================================== */
+
+.hero-container {
+  z-index: 1;
+}
+
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-decor {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  animation: decorDrift calc(7.5s * var(--anim-speed)) ease-in-out infinite alternate;
+}
+
+.decor-blob-1 {
+  top: 7%;
+  left: 3%;
+  width: clamp(160px, 20vw, 250px);
+  height: clamp(160px, 20vw, 250px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(230, 168, 58, 0.26) 0%,
+    rgba(249, 235, 208, 0.14) 55%,
+    rgba(248, 247, 244, 0) 76%
+  );
+  opacity: 0.72;
+  filter: blur(6px);
+  --decor-rot: -8deg;
+  animation-duration: calc(8.4s * var(--anim-speed));
+}
+
+.decor-blob-2 {
+  top: 40%;
+  right: 4%;
+  width: clamp(150px, 18vw, 220px);
+  height: clamp(150px, 18vw, 220px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(217, 205, 252, 0.42) 0%,
+    rgba(248, 247, 244, 0.12) 58%,
+    rgba(248, 247, 244, 0) 78%
+  );
+  opacity: 0.78;
+  filter: blur(4px);
+  --decor-rot: 10deg;
+  animation-duration: calc(7.2s * var(--anim-speed));
+  animation-delay: -2.4s;
+}
+
+.decor-glyph {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.decor-glyph-1 {
+  top: 19%;
+  left: 9%;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  color: rgba(20, 20, 19, 0.14);
+  filter: blur(2px);
+  --decor-rot: -11deg;
+  animation-duration: calc(6.4s * var(--anim-speed));
+  animation-delay: -1.2s;
+}
+
+.decor-glyph-2 {
+  top: 25%;
+  right: 10%;
+  font-size: clamp(1.85rem, 2.8vw, 2.65rem);
+  color: rgba(230, 168, 58, 0.34);
+  filter: blur(3px);
+  --decor-rot: 13deg;
+  animation-duration: calc(6.9s * var(--anim-speed));
+  animation-delay: -3.5s;
+}
+
+@keyframes decorDrift {
+  0% {
+    transform: translate3d(0, -6px, 0) rotate(var(--decor-rot, 0deg));
+  }
+  100% {
+    transform: translate3d(0, 8px, 0) rotate(calc(var(--decor-rot, 0deg) + 3deg));
+  }
+}
+
+/* Gentle mailyBob (+/-8px Y) on hero .orbit-card badges via transform so el.style.translate parallax is never clobbered */
+@keyframes mailyBob {
+  0%, 100% {
+    transform: translate3d(0, -8px, 0) rotate(var(--orbit-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, 8px, 0) rotate(var(--orbit-rot, 0deg));
+  }
+}
+
+.orbit-github {
+  --orbit-rot: -7deg;
+  animation: mailyBob calc(5.4s * var(--anim-speed)) ease-in-out -0.6s infinite;
+}
+
+.orbit-llm {
+  --orbit-rot: -6deg;
+  animation: mailyBob calc(4.8s * var(--anim-speed)) ease-in-out -1.4s infinite;
+}
+
+.orbit-web {
+  --orbit-rot: -3deg;
+  animation: mailyBob calc(6.2s * var(--anim-speed)) ease-in-out -2.8s infinite;
+}
+
+.orbit-os {
+  --orbit-rot: 5deg;
+  animation: mailyBob calc(5.8s * var(--anim-speed)) ease-in-out -0.9s infinite;
+}
+
+.orbit-rank {
+  --orbit-rot: 6deg;
+  animation: mailyBob calc(6.8s * var(--anim-speed)) ease-in-out -3.2s infinite;
+}
+
+.orbit-media-right {
+  --orbit-rot: 9deg;
+  animation: mailyBob calc(7s * var(--anim-speed)) ease-in-out -2.1s infinite;
+}
+
+/* ==========================================================================
+   4. 3D Tilt on Scroll (Project Cards)
+   ========================================================================== */
+
+@keyframes tiltCardFlatten {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(var(--tilt-enter-x)) translate3d(0, 60px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.js:not(.is-intro) [data-anim="tilt-card"]:not(.tilt-fallback) {
+      animation: tiltCardFlatten linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+      transition: box-shadow 0.3s var(--ease-out), border-color 0.25s ease;
+    }
+  }
+}
+
+/* IntersectionObserver fallback when animation-timeline: view() is unsupported */
+html.js:not(.is-intro) [data-anim="tilt-card"].tilt-fallback:not(.is-revealed) {
+  opacity: 0;
+  transform: perspective(1200px) rotateX(var(--tilt-enter-x)) translate3d(0, 60px, 0) scale(0.96);
+}
+
+html.js:not(.is-intro) [data-anim="tilt-card"].tilt-fallback {
+  transition:
+    opacity var(--anim-duration) var(--ease-maily) var(--anim-delay, 0ms),
+    transform var(--anim-duration-slow) var(--ease-maily) var(--anim-delay, 0ms),
+    box-shadow 0.3s var(--ease-out),
+    border-color 0.25s ease;
+}
+
+html.js:not(.is-intro) [data-anim="tilt-card"].tilt-fallback.is-revealed {
+  opacity: 1;
+}
+
+html.js:not(.is-intro) [data-anim="tilt-card"].tilt-fallback.is-revealed:not(:hover):not(.is-tilting) {
+  transform: perspective(1200px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+}
+
+html.js:not(.is-intro) [data-anim="tilt-card"].tilt-fallback.is-revealed:hover {
+  transition-delay: 0ms;
+}
+
+/* ==========================================================================
+   5. Section Reveals (section-num, section-title, fade-up)
+   ========================================================================== */
+
+html.js:not(.is-intro) [data-anim="section-num"]:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(-20px, 0, 0);
+}
+
+html.js:not(.is-intro) [data-anim="section-num"] {
+  transition:
+    opacity var(--anim-duration-fast) var(--ease-maily) var(--anim-delay, 0ms),
+    transform var(--anim-duration-fast) var(--ease-maily) var(--anim-delay, 0ms);
+}
+
+html.js:not(.is-intro) [data-anim="section-num"].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html.js:not(.is-intro) [data-anim="section-title"]:not(.is-revealed) .line-inner {
+  opacity: 0;
+  transform: translate3d(0, 110%, 0);
+}
+
+html.js:not(.is-intro) [data-anim="section-title"] .line-inner {
+  transition:
+    opacity var(--anim-duration-fast) var(--ease-maily),
+    transform var(--anim-duration) var(--ease-maily);
+}
+
+html.js:not(.is-intro) [data-anim="section-title"] .line-mask:nth-child(2) .line-inner {
+  transition-delay: calc(110ms * var(--anim-speed));
+}
+
+html.js:not(.is-intro) [data-anim="section-title"] .line-mask:nth-child(3) .line-inner {
+  transition-delay: calc(220ms * var(--anim-speed));
+}
+
+html.js:not(.is-intro) [data-anim="fade-up"]:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+html.js:not(.is-intro) [data-anim="fade-up"] {
+  transition:
+    opacity var(--anim-duration) var(--ease-maily) var(--anim-delay, 0ms),
+    transform var(--anim-duration) var(--ease-maily) var(--anim-delay, 0ms),
+    box-shadow 0.35s var(--ease-out),
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+html.js:not(.is-intro) [data-anim="fade-up"].is-revealed {
+  opacity: 1;
+}
+
+html.js:not(.is-intro) [data-anim="fade-up"].is-revealed:not(:hover):not(.is-tilting) {
+  transform: translate3d(0, 0, 0);
+}
+
+html.js:not(.is-intro) [data-anim="fade-up"].is-revealed:hover,
+html.js:not(.is-intro) [data-anim="fade-up"].is-revealed.is-tilting {
+  transition-delay: 0ms;
+}
+
+/* ==========================================================================
+   6. Filter Tabs Sliding Indicator & Card Entrance
+   ========================================================================== */
+
+.filter-pills {
+  position: relative;
+}
+
+.filter-pill {
+  position: relative;
+  z-index: 1;
+}
+
+.filter-pill-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  box-shadow: 0 4px 12px rgba(20, 20, 19, 0.2);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition:
+    transform calc(380ms * var(--anim-speed)) var(--ease-maily),
+    width calc(380ms * var(--anim-speed)) var(--ease-maily),
+    height calc(380ms * var(--anim-speed)) var(--ease-maily),
+    opacity 0.2s ease;
+}
+
+html.js .filter-pills.has-indicator .filter-pill-indicator {
+  opacity: 1;
+}
+
+html.js .filter-pills.has-indicator .filter-pill.is-active {
+  background: transparent;
+  box-shadow: none;
+}
+
+html.js:not(.is-intro) [data-anim="filter-pill"]:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.92);
+}
+
+html.js:not(.is-intro) [data-anim="filter-pill"] {
+  transition:
+    opacity calc(500ms * var(--anim-speed)) var(--ease-maily) var(--anim-delay, 0ms),
+    transform calc(500ms * var(--anim-speed)) var(--ease-maily) var(--anim-delay, 0ms),
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+html.js:not(.is-intro) [data-anim="filter-pill"]:nth-of-type(2) {
+  transition-delay: var(--anim-delay, calc(55ms * var(--anim-speed)));
+}
+
+html.js:not(.is-intro) [data-anim="filter-pill"]:nth-of-type(3) {
+  transition-delay: var(--anim-delay, calc(110ms * var(--anim-speed)));
+}
+
+html.js:not(.is-intro) [data-anim="filter-pill"]:nth-of-type(4) {
+  transition-delay: var(--anim-delay, calc(165ms * var(--anim-speed)));
+}
+
+html.js:not(.is-intro) [data-anim="filter-pill"]:nth-of-type(5) {
+  transition-delay: var(--anim-delay, calc(220ms * var(--anim-speed)));
+}
+
+html.js:not(.is-intro) [data-anim="filter-pill"].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes projectFilterIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+html.js:not(.is-intro) .project-card[data-anim="tilt-card"].is-filtering-in {
+  animation: projectFilterIn calc(460ms * var(--anim-speed)) var(--ease-maily) both;
+}
+
+/* ==========================================================================
+   7. Skills [data-speed] & [data-float]
+   ========================================================================== */
+
+@keyframes skillFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.bento-icon[data-float="true"] {
+  animation: skillFloat calc(5.2s * var(--anim-speed)) ease-in-out infinite;
+}
+
+.bento-card:nth-child(2) .bento-icon[data-float="true"] {
+  animation-delay: -1.3s;
+  animation-duration: calc(5.8s * var(--anim-speed));
+}
+
+.bento-card:nth-child(3) .bento-icon[data-float="true"] {
+  animation-delay: -2.6s;
+  animation-duration: calc(4.9s * var(--anim-speed));
+}
+
+.bento-card:nth-child(4) .bento-icon[data-float="true"] {
+  animation-delay: -0.8s;
+  animation-duration: calc(6.1s * var(--anim-speed));
+}
+
+.bento-card:nth-child(5) .bento-icon[data-float="true"] {
+  animation-delay: -3.2s;
+  animation-duration: calc(5.5s * var(--anim-speed));
+}
+
+.skill-chip-list li[data-float="true"] {
+  animation: skillFloat calc(6s * var(--anim-speed)) ease-in-out infinite;
+}
+
+.skill-chip-list li[data-float="true"]:nth-child(2n) {
+  animation-delay: -1.5s;
+  animation-duration: calc(6.6s * var(--anim-speed));
+}
+
+.skill-chip-list li[data-float="true"]:nth-child(3n) {
+  animation-delay: -3.1s;
+  animation-duration: calc(5.4s * var(--anim-speed));
+}
+
+.skill-chip-list li[data-float="true"]:nth-child(4n) {
+  animation-delay: -2.2s;
+  animation-duration: calc(7s * var(--anim-speed));
+}
+
+/* ==========================================================================
+   8. Gallery Crossfade & Counter Roll
+   ========================================================================== */
+
+@keyframes galleryCrossfade {
+  0% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.deck-card[data-offset="0"] img.is-crossfading {
+  animation: galleryCrossfade calc(480ms * var(--anim-speed)) var(--ease-maily) both;
+}
+
+.deck-counter-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@keyframes counterRollUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 75%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes counterRollDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -75%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#deck-counter.is-roll-up {
+  display: inline-block;
+  animation: counterRollUp calc(340ms * var(--anim-speed)) var(--ease-maily) both;
+}
+
+#deck-counter.is-roll-down {
+  display: inline-block;
+  animation: counterRollDown calc(340ms * var(--anim-speed)) var(--ease-maily) both;
+}
+
+/* ==========================================================================
+   9. Timeline Vertical Draw & Shine Sweep
+   ========================================================================== */
+
+.timeline-list {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline-track {
+  position: absolute;
+  left: 7px;
+  top: 26px;
+  bottom: 26px;
+  width: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--border-subtle);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.timeline-track-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--ink) 0%, var(--accent-amber) 100%);
+  transform-origin: top center;
+}
+
+html.js:not(.is-intro) [data-anim="timeline"]:not(.is-revealed) .timeline-track-fill {
+  transform: scaleY(0);
+}
+
+html.js:not(.is-intro) [data-anim="timeline"] .timeline-track-fill {
+  transition: transform var(--anim-duration-slow) var(--ease-maily);
+}
+
+html.js:not(.is-intro) [data-anim="timeline"].is-revealed .timeline-track-fill {
+  transform: scaleY(1);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -26px;
+  top: 28px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--accent-amber);
+  box-shadow: 0 0 0 4px var(--bg-paper);
+  pointer-events: none;
+  transition:
+    transform 0.35s var(--ease-maily),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+html.js:not(.is-intro) .timeline-item:not(.is-revealed) .timeline-dot {
+  transform: scale(0);
+}
+
+html.js:not(.is-intro) .timeline-item.is-revealed .timeline-dot {
+  transform: scale(1);
+}
+
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.18);
+  background: var(--accent-amber);
+  border-color: var(--ink);
+}
+
+/* Shine sweep on [data-shine="true"] (.orbit-rank, .ach-pill) */
+[data-shine="true"] {
+  overflow: hidden;
+}
+
+.ach-pill[data-shine="true"] {
+  position: relative;
+  display: inline-block;
+}
+
+[data-shine="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -65%;
+  width: 55%;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(255, 255, 255, 0) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+  animation: shineSweep 5s var(--ease-maily) infinite;
+}
+
+@keyframes shineSweep {
+  0%, 72% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  76% {
+    opacity: 1;
+  }
+  94%, 100% {
+    transform: translateX(380%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   10. Hover Micro-Interactions (Desktop Pointer Fine)
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-dark-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -6px rgba(20, 20, 19, 0.44);
+  }
+
+  .btn-light-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -8px rgba(20, 20, 19, 0.16);
+  }
+
+  .btn-white-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38);
+  }
+
+  html.js:not(.is-intro) [data-tilt="true"].is-tilting {
+    animation: none;
+    opacity: 1;
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translate3d(0, -4px, 0);
+    transition: box-shadow 0.25s var(--ease-out), border-color 0.25s ease;
+    transition-delay: 0ms;
+  }
+
+  .pill-nav .nav-link,
+  .bento-link,
+  .footer-links a {
+    position: relative;
+  }
+
+  .pill-nav .nav-link::after,
+  .bento-link::after,
+  .footer-links a::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 5px;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: var(--radius-pill);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s var(--ease-maily);
+    pointer-events: none;
+  }
+
+  .bento-link::after,
+  .footer-links a::after {
+    left: 0;
+    right: 0;
+    bottom: -2px;
+  }
+
+  .pill-nav .nav-link:hover::after,
+  .bento-link:hover::after,
+  .footer-links a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .pill-nav .nav-link.is-active::after {
+    transform: scaleX(0);
+  }
+}
+
+/* ==========================================================================
+   11. Contact Copy Feedback & Toast Entrance
+   ========================================================================== */
+
+#copy-email-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-grid;
+  place-items: center;
+}
+
+#copy-email-btn .copy-label,
+#copy-email-btn .copy-done {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.28s var(--ease-maily),
+    transform 0.28s var(--ease-maily);
+}
+
+#copy-email-btn .copy-done {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.92);
+  color: #166534;
+  font-weight: 700;
+}
+
+#copy-email-btn.is-copied {
+  border-color: rgba(22, 101, 52, 0.34);
+  background: #eef9f1;
+  transform: scale(1.03);
+}
+
+#copy-email-btn.is-copied .copy-label {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0) scale(0.92);
+}
+
+#copy-email-btn.is-copied .copy-done {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes toastPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 12px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+.toast:not([hidden]) {
+  animation: toastPopIn 0.32s var(--ease-maily) both;
+}
+
+/* ==========================================================================
+   12. Footer Giant Wordmark
+   ========================================================================== */
+
+footer.site-footer {
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+
+.footer-wordmark {
+  width: min(1200px, calc(100% - 32px));
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0.01em, 0.5vw, 0.04em);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(4rem, 18vw, 16rem);
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  user-select: none;
+  pointer-events: none;
+  overflow: hidden;
+  padding-top: 0.08em;
+}
+
+.footer-letter {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 19, 0.38) 0%,
+    rgba(20, 20, 19, 0.14) 58%,
+    rgba(248, 247, 244, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+html.js:not(.is-intro) .footer-wordmark:not(.is-revealed) .footer-letter {
+  opacity: 0;
+  transform: translate3d(0, 68%, 0);
+}
+
+html.js:not(.is-intro) .footer-wordmark .footer-letter {
+  transition:
+    opacity var(--anim-duration) var(--ease-maily) calc(var(--letter-idx, 0) * 70ms * var(--anim-speed)),
+    transform var(--anim-duration-slow) var(--ease-maily) calc(var(--letter-idx, 0) * 70ms * var(--anim-speed));
+}
+
+html.js:not(.is-intro) .footer-wordmark.is-revealed .footer-letter {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   13. Mobile & Reduced Motion Overrides
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  :root {
+    --tilt-enter-x: 9deg;
+  }
+
+  .decor-blob-2,
+  .decor-glyph-2 {
+    display: none;
+  }
+
+  [data-depth] {
+    translate: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .orbit-card {
+    animation: none;
+    translate: none !important;
+  }
+
+  .orbit-rank[data-shine="true"] {
+    position: relative;
+  }
+
+  .timeline-list {
+    padding-left: 24px;
+  }
+
+  .timeline-dot {
+    left: -22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html:not(.is-intro) {
+    scroll-behavior: auto;
+  }
+
+  .hero-decor,
+  .orbit-card,
+  [data-float="true"],
+  [data-shine="true"]::after,
+  .project-card.is-filtering-in,
+  .deck-card[data-offset="0"] img.is-crossfading,
+  #deck-counter,
+  .toast:not([hidden]) {
+    animation: none !important;
+  }
+
+  [data-shine="true"]::after {
+    display: none;
+  }
+
+  [data-depth],
+  [data-speed] {
+    translate: none !important;
+  }
+
+  [data-tilt="true"] {
+    transform: none !important;
+  }
+
+  html.js [data-anim],
+  html.js [data-anim] .line-inner,
+  html.js .footer-wordmark .footer-letter,
+  html.js [data-anim="timeline"] .timeline-track-fill,
+  html.js .timeline-item .timeline-dot {
+    opacity: 1 !important;
+    scale: 1 !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  html.js [data-anim="nav"],
+  html.js [data-anim="hero-stamp"],
+  html.js [data-anim="hero-title"] .line-inner,
+  html.js [data-anim="hero-subtitle"],
+  html.js [data-anim="hero-ctas"],
+  html.js [data-anim="hero-portrait"],
+  html.js [data-anim="section-num"],
+  html.js [data-anim="section-title"] .line-inner,
+  html.js [data-anim="fade-up"],
+  html.js [data-anim="tilt-card"],
+  html.js [data-anim="filter-pill"],
+  html.js .footer-wordmark .footer-letter,
+  html.js [data-anim="timeline"] .timeline-track-fill,
+  html.js .timeline-item .timeline-dot {
+    transform: none !important;
+  }
+}
